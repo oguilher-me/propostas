@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luverdense × Syngenta — Proposta de Parceria 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,700;0,800;0,900;1,700;1,800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* ── Paleta oficial Luverdense Esporte Clube ── */
+  --gorgeous:  #2A7832;   /* Gorgeous Green  — verde escuro institucional */
+  --cocktail:  #8EBE21;   /* Cocktail Green  — verde lima vibrante */
+  --blue:      #013A40;   /* Artist Blue     — azul petróleo escuro */
+  --seduction: #3CAA36;   /* Green Seduction — verde médio */
+  --smoke:     #F2F2F2;   /* White Smoke     — off-white institucional */
+  --branco:    #ffffff;
+  --preto:     #09100a;
+
+  /* aliases internos */
+  --v1: #021f10;          /* fundo mais escuro (derivado) */
+  --v2: var(--gorgeous);  /* #2A7832 */
+  --v3: var(--seduction); /* #3CAA36 */
+  --v4: var(--cocktail);  /* #8EBE21 */
+  --v5: #aad43a;          /* cocktail mais claro */
+  --k:  var(--preto);     /* fundo principal */
+  --k2: #0d1a0e;
+  --k3: #142015;
+  --w:  var(--branco);
+  --w2: var(--smoke);     /* #F2F2F2 */
+  --g1: #2e3a2f;
+  --g2: #5a6b5b;
+  --g3: #8a9b8b;
+  --g4: #c4cfc5;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--k);
+  color: var(--w);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: 'Montserrat', sans-serif;
+  line-height: 1;
+}
+
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px;
+  height: 64px;
+  background: rgba(8,12,9,0.88);
+  backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(45,140,71,0.18);
+}
+
+.nav-left {
+  display: flex; align-items: center; gap: 10px;
+}
+
+.nav-monograma {
+  width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+}
+.nav-monograma img { width: 36px; height: 36px; object-fit: contain; }
+
+.nav-nome {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700; font-size: 11px;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--g4);
+}
+
+.nav-sep {
+  width: 1px; height: 18px;
+  background: var(--g1);
+  margin: 0 2px;
+}
+
+.nav-parceiro {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500; font-size: 11px;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--g3);
+}
+
+.nav-cta {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700; font-size: 10px;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--k);
+  background: var(--v4);
+  padding: 9px 22px; border-radius: 2px;
+  transition: background 0.2s;
+}
+
+.nav-cta:hover { background: var(--v5); }
+
+/* ─── HERO PREMIUM ─── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+
+/* foto de fundo fullscreen */
+.hero-bg-foto {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  z-index: 0;
+}
+
+/* gradiente escurecedor — cinematográfico */
+.hero-bg-grad {
+  position: absolute; inset: 0; z-index: 1;
+  background:
+    linear-gradient(to right,
+      rgba(9,16,10,0.95) 0%,
+      rgba(9,16,10,0.75) 45%,
+      rgba(9,16,10,0.15) 100%),
+    linear-gradient(to top,
+      rgba(9,16,10,0.98) 0%,
+      transparent 40%);
+}
+
+/* listras verticais sutis (uniforme) no fundo */
+.hero-bg-listras {
+  position: absolute; inset: 0; z-index: 2; opacity: 0.03;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255,255,255,1) 0, rgba(255,255,255,1) 1px,
+    transparent 1px, transparent 56px
+  );
+}
+
+/* conteúdo principal */
+.hero-content {
+  position: relative; z-index: 3;
+  flex: 1;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 0 80px 56px;
+  padding-top: 160px;
+  max-width: 760px;
+}
+
+/* linha topo: escudo + badge */
+.hero-top-bar {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 4;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 88px 80px 0;
+  pointer-events: none;
+}
+
+.hero-escudo-wrap img {
+  width: 80px; height: 80px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 20px rgba(0,0,0,0.5));
+}
+
+.hero-badge-prop {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  border: 1px solid rgba(255,255,255,0.12);
+  padding: 8px 16px;
+  backdrop-filter: blur(8px);
+  background: rgba(255,255,255,0.04);
+}
+
+/* eyebrow */
+.hero-eyebrow {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 4px; text-transform: uppercase;
+  color: var(--cocktail);
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 12px;
+  opacity: 0.9;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: block; width: 36px; height: 1.5px;
+  background: var(--cocktail);
+}
+
+/* título massivo */
+h1.hero-title {
+  font-size: clamp(44px, 6.5vw, 88px);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -3px;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  color: var(--branco);
+}
+h1.hero-title em {
+  font-style: normal;
+  color: var(--cocktail);
+}
+h1.hero-title .linha-blue {
+  color: rgba(255,255,255,0.18);
+  display: block;
+  font-size: 0.55em;
+  letter-spacing: 4px;
+  font-weight: 300;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  font-style: normal;
+}
+
+/* subtítulo */
+.hero-body {
+  font-size: 15px; font-weight: 300;
+  line-height: 1.8; color: rgba(255,255,255,0.5);
+  max-width: 480px;
+  margin-bottom: 44px;
+  border-left: 2px solid var(--seduction);
+  padding-left: 20px;
+}
+
+/* botões */
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* barra de stats na base, fullwidth */
+.hero-stats {
+  position: relative; z-index: 3;
+  display: flex;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  background: rgba(9,16,10,0.6);
+  backdrop-filter: blur(16px);
+}
+
+.hero-stat {
+  flex: 1;
+  padding: 24px 36px;
+  border-right: 1px solid rgba(255,255,255,0.06);
+  display: flex; align-items: center; gap: 20px;
+}
+.hero-stat:last-child { border-right: none; }
+
+.hero-stat-num {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900; font-size: 28px;
+  color: var(--cocktail); letter-spacing: -1px;
+  line-height: 1; white-space: nowrap;
+}
+
+.hero-stat-info { display: flex; flex-direction: column; }
+.hero-stat-label {
+  font-size: 10px; font-weight: 500;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+}
+.hero-stat-desc {
+  font-size: 11px; color: rgba(255,255,255,0.55);
+  margin-top: 2px; line-height: 1.3;
+}
+
+/* botões base */
+.btn {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700; font-size: 10px;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 15px 30px; border-radius: 2px;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: all 0.2s;
+  cursor: pointer; border: none;
+}
+.btn-solid { background: var(--seduction); color: var(--w); }
+.btn-solid:hover { background: var(--cocktail); color: var(--preto); }
+.btn-outline {
+  background: transparent;
+  color: rgba(255,255,255,0.55);
+  border: 1px solid rgba(255,255,255,0.15);
+  backdrop-filter: blur(8px);
+}
+.btn-outline:hover {
+  border-color: rgba(255,255,255,0.4);
+  color: var(--w);
+}
+.btn svg { width: 12px; height: 12px; }
+
+/* ─── SECTION BASE ─── */
+.s { padding: 112px 80px; }
+.s-narrow { max-width: 1200px; margin: 0 auto; }
+.s-dark { background: var(--k); }
+.s-darker { background: var(--k2); }
+.s-green { background: var(--gorgeous); }
+.s-blue  { background: var(--blue); }
+
+.eyebrow {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 4px; text-transform: uppercase;
+  color: var(--v4);
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 20px;
+}
+
+.eyebrow::before {
+  content: '';
+  display: block; width: 24px; height: 1px;
+  background: var(--v4);
+}
+
+.eyebrow-branco {
+  color: rgba(255,255,255,0.4);
+}
+.eyebrow-branco::before { background: rgba(255,255,255,0.4); }
+
+h2.sh {
+  font-size: clamp(32px, 4vw, 56px);
+  font-weight: 900; line-height: 0.95;
+  letter-spacing: -1.5px; text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+h2.sh .v { color: var(--v4); }
+h2.sh .w { color: var(--w); }
+
+/* ─── SPLIT LAYOUT ─── */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.split-reverse { direction: rtl; }
+.split-reverse > * { direction: ltr; }
+
+/* ─── TEXTO ─── */
+.body-lg {
+  font-size: 17px; font-weight: 300; line-height: 1.75;
+  color: var(--g3);
+}
+
+.body-md {
+  font-size: 15px; font-weight: 300; line-height: 1.75;
+  color: var(--g3);
+}
+
+.body-sm {
+  font-size: 13px; font-weight: 400; line-height: 1.65;
+  color: var(--g2);
+}
+
+/* ─── PULL QUOTE ─── */
+.pull-quote {
+  border-left: 2px solid var(--v4);
+  padding: 20px 24px;
+  margin: 32px 0;
+}
+
+.pull-quote p {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700; font-style: italic;
+  font-size: 18px; line-height: 1.4;
+  color: var(--w);
+}
+
+/* ─── BULLETS ─── */
+.bullets { list-style: none; display: flex; flex-direction: column; gap: 0; }
+
+.bullet {
+  display: flex; gap: 20px; align-items: flex-start;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.bullet:last-child { border-bottom: none; }
+
+.bullet-num {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900; font-size: 11px;
+  color: var(--v4); letter-spacing: 1px;
+  min-width: 28px; padding-top: 2px;
+}
+
+.bullet-content strong {
+  display: block;
+  font-weight: 600; font-size: 13px;
+  color: var(--w); margin-bottom: 4px;
+  font-family: 'Montserrat', sans-serif;
+  text-transform: uppercase; letter-spacing: 0.5px;
+}
+
+.bullet-content span {
+  font-size: 13px; color: var(--g2);
+  line-height: 1.6;
+}
+
+/* ─── BOX VISUAL ─── */
+.visual-box {
+  background: var(--k3);
+  border: 1px solid rgba(45,140,71,0.2);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.visual-box-header {
+  background: var(--blue);
+  padding: 32px 36px 28px;
+}
+
+.visual-box-titulo {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900; font-size: 28px;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+  color: var(--w);
+  margin-bottom: 4px;
+}
+
+.visual-box-sub {
+  font-size: 11px; font-weight: 500;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+}
+
+.visual-box-body { padding: 32px 36px; }
+
+.stat-row {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.stat-cell {
+  background: var(--k3);
+  padding: 24px 20px;
+}
+
+.stat-cell-num {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900; font-size: 26px;
+  color: var(--v4); letter-spacing: -0.5px;
+  display: block;
+}
+
+.stat-cell-label {
+  font-size: 10px; font-weight: 500;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--g2); margin-top: 4px;
+}
+
+/* ─── FAIXA COMPLETA ─── */
+.strip {
+  background: var(--blue);
+  padding: 48px 80px;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.strip-text {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900; font-size: clamp(18px, 2.5vw, 32px);
+  text-transform: uppercase; letter-spacing: -0.5px;
+  line-height: 1.1; text-align: center;
+  color: var(--w);
+}
+
+.strip-text .v { color: var(--v4); }
+
+/* ─── TERRITÓRIO ─── */
+.territorio-box {
+  background: var(--gorgeous);
+  border-radius: 4px;
+  padding: 40px;
+}
+
+.territorio-titulo {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900; font-size: 40px;
+  letter-spacing: -1px; text-transform: uppercase;
+  color: var(--w); margin-bottom: 12px;
+  line-height: 0.9;
+}
+
+.territorio-sub {
+  font-size: 12px; font-weight: 500;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 20px;
+}
+
+.territorio-desc {
+  font-size: 14px; color: rgba(255,255,255,0.6);
+  line-height: 1.65;
+  margin-bottom: 24px;
+}
+
+.tags {
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+
+.tag {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--v5);
+  border: 1px solid rgba(110,212,138,0.3);
+  padding: 5px 12px; border-radius: 1px;
+}
+
+.culturas {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  gap: 1px;
+  background: rgba(255,255,255,0.08);
+  margin-top: 24px;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.cultura {
+  background: var(--k2);
+  padding: 20px 12px;
+  text-align: center;
+}
+
+.cultura-icon {
+  width: 32px; height: 32px;
+  margin: 0 auto 10px;
+}
+
+.cultura-nome {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--g2);
+}
+
+/* SVG icons cultura */
+.cultura-icon svg { width: 32px; height: 32px; }
+
+/* ─── CARDS DE COMPETIÇÃO ─── */
+.comp-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: rgba(255,255,255,0.05);
+}
+
+.comp-card {
+  background: var(--k2);
+  padding: 36px;
+  transition: background 0.2s;
+}
+
+.comp-card:hover { background: var(--k3); }
+
+.comp-idx {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900; font-size: 48px;
+  letter-spacing: -2px; color: rgba(45,140,71,0.2);
+  line-height: 1; margin-bottom: 20px;
+}
+
+.comp-scope {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--v4); margin-bottom: 12px;
+}
+
+.comp-nome {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800; font-size: 17px;
+  text-transform: uppercase; letter-spacing: -0.3px;
+  color: var(--w); margin-bottom: 10px;
+  line-height: 1.1;
+}
+
+.comp-desc { font-size: 13px; line-height: 1.6; color: var(--g2); }
+
+/* ─── UNIFORME / CAMISA ─── */
+.camisa-section {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+
+.camisa-esq {
+  background: var(--blue);  /* Artist Blue */
+  padding: 80px 56px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+
+.camisa-dir {
+  background: var(--k2);
+  display: flex; align-items: center; justify-content: center;
+  padding: 60px;
+  position: relative;
+  min-height: 480px;
+}
+
+.camisa-visual {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.camisa-svg-wrap {
+  width: 280px;
+  filter: drop-shadow(0 32px 64px rgba(0,0,0,0.6));
+}
+
+.camisa-label {
+  position: absolute; bottom: 20px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(255,255,255,0.2);
+}
+
+/* Foto real da camisa (quando disponível) */
+.camisa-foto-real {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.ativacoes-lista {
+  list-style: none;
+  display: flex; flex-direction: column;
+  gap: 0; margin-top: 32px;
+}
+
+.ativacao {
+  display: flex; align-items: flex-start;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.ativacao:last-child { border-bottom: none; }
+
+.ativacao-line {
+  width: 2px; height: 16px; min-width: 2px;
+  background: var(--v4); margin-top: 3px;
+}
+
+.ativacao-text {
+  font-size: 13px; line-height: 1.5; color: rgba(255,255,255,0.7);
+}
+
+.ativacao-text strong {
+  color: var(--w); font-weight: 600;
+  display: block; margin-bottom: 2px;
+  text-transform: uppercase;
+  font-size: 11px; letter-spacing: 0.5px;
+}
+
+/* ─── IMPACTO SOCIAL ─── */
+.social-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: center;
+}
+
+.numero-grande {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: clamp(80px, 12vw, 136px);
+  color: var(--v4); line-height: 0.85;
+  letter-spacing: -4px;
+  display: block;
+}
+
+.numero-label {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700; font-size: 13px;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--g3); margin-top: 12px;
+  line-height: 1.4;
+}
+
+.blockquote {
+  margin: 32px 0;
+  padding: 24px 0;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.blockquote p {
+  font-size: 15px; line-height: 1.7; color: var(--g3);
+}
+
+/* ─── OPORTUNIDADES ─── */
+.op-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.op {
+  background: var(--k2);
+  padding: 32px;
+  transition: background 0.2s;
+}
+
+.op:hover { background: var(--k3); }
+
+.op-num {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900; font-size: 11px;
+  letter-spacing: 2px; color: var(--v3);
+  margin-bottom: 16px;
+}
+
+.op-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800; font-size: 13px;
+  text-transform: uppercase; letter-spacing: 0.5px;
+  color: var(--w); margin-bottom: 10px; line-height: 1.2;
+}
+
+.op-desc { font-size: 13px; line-height: 1.6; color: var(--g2); }
+
+/* ─── CTA FINAL ─── */
+.cta-section {
+  background: var(--gorgeous);
+  padding: 112px 80px;
+  display: flex; flex-direction: column;
+  align-items: center; text-align: center;
+  position: relative; overflow: hidden;
+}
+
+.cta-bg-lines {
+  position: absolute; inset: 0; opacity: 0.05;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.8) 0, rgba(255,255,255,0.8) 1px, transparent 1px, transparent 56px),
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.8) 0, rgba(255,255,255,0.8) 1px, transparent 1px, transparent 56px);
+}
+
+.cta-content { position: relative; z-index: 2; max-width: 760px; }
+
+.cta-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: clamp(32px, 5vw, 64px);
+  text-transform: uppercase; letter-spacing: -1.5px;
+  line-height: 0.95; color: var(--w);
+  margin-bottom: 24px;
+}
+
+.cta-title .v { color: var(--v4); }
+
+.cta-body {
+  font-size: 16px; font-weight: 300; line-height: 1.7;
+  color: rgba(255,255,255,0.65);
+  max-width: 540px; margin: 0 auto 48px;
+}
+
+.cta-actions {
+  display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+}
+
+.btn-dark {
+  background: var(--k);
+  color: var(--w);
+}
+
+.btn-dark:hover { background: var(--k2); }
+
+.btn-ghost {
+  background: transparent;
+  color: rgba(255,255,255,0.6);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.btn-ghost:hover {
+  border-color: rgba(255,255,255,0.4);
+  color: var(--w);
+}
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--k2);
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding: 60px 80px 40px;
+}
+
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr;
+  gap: 56px; margin-bottom: 48px;
+}
+
+.footer-brand-logo {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+
+.footer-mono {
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+}
+.footer-mono img { width: 44px; height: 44px; object-fit: contain; }
+
+.footer-brand-titulo {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900; font-size: 14px;
+  text-transform: uppercase; letter-spacing: 2px;
+  color: var(--w);
+}
+
+.footer-brand-desc {
+  font-size: 13px; color: var(--g2); line-height: 1.65;
+  max-width: 300px; margin-bottom: 24px;
+}
+
+.footer-col-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--v4); margin-bottom: 20px;
+}
+
+.footer-info-item {
+  margin-bottom: 16px;
+}
+
+.footer-info-chave {
+  font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--g2); margin-bottom: 3px;
+}
+
+.footer-info-val {
+  font-size: 13px; color: var(--g4); font-weight: 400;
+}
+
+.qr-box {
+  width: 80px; height: 80px;
+  border: 1px dashed rgba(255,255,255,0.12);
+  border-radius: 2px;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 4px;
+  margin-top: 20px;
+}
+
+.qr-box span {
+  font-size: 8px; letter-spacing: 1px; text-transform: uppercase;
+  color: rgba(255,255,255,0.2);
+  text-align: center; line-height: 1.4;
+}
+
+.footer-line {
+  border: none; border-top: 1px solid rgba(255,255,255,0.05);
+  margin-bottom: 28px;
+}
+
+.footer-bottom {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 24px; flex-wrap: wrap;
+}
+
+.footer-aviso {
+  font-size: 11px; color: var(--g2); line-height: 1.6; max-width: 580px;
+}
+
+.footer-syn {
+  display: flex; align-items: center; gap: 12px;
+  flex-shrink: 0;
+}
+
+.footer-syn-label {
+  font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--g2);
+}
+
+.footer-syn-logo {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900; font-size: 14px;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--g3);
+  border: 1px solid var(--g1);
+  padding: 8px 16px; border-radius: 2px;
+}
+
+/* ─── SCROLL REVEAL ─── */
+.r {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.r.in { opacity: 1; transform: none; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  nav { padding: 0 24px; }
+  .hero-content { padding: 0 32px 48px; padding-top: 160px; }
+  .hero-top-bar { padding: 88px 32px 0; }
+  .hero-stats { flex-wrap: wrap; }
+  .hero-stat { flex: 1 1 48%; padding: 20px 24px; }
+  .s { padding: 72px 32px; }
+  .split, .split-reverse, .social-grid, .camisa-section { grid-template-columns: 1fr; gap: 48px; }
+  .split-reverse { direction: ltr; }
+  .camisa-esq, .camisa-dir { padding: 56px 32px; }
+  .comp-grid { grid-template-columns: 1fr; }
+  .op-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+  .culturas { grid-template-columns: repeat(2,1fr); }
+  .strip { padding: 48px 32px; }
+  .cta-section { padding: 80px 32px; }
+  footer { padding: 48px 32px 32px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-left">
+    <div class="nav-monograma"><img src="escudo.png" alt="LEC"></div>
+    <div class="nav-nome">Luverdense</div>
+    <div class="nav-sep"></div>
+    <div class="nav-parceiro">Syngenta</div>
+  </div>
+  <a href="#cta" class="nav-cta">Falar com o Comercial</a>
+</nav>
+
+<!-- HERO PREMIUM -->
+<section class="hero" id="hero">
+
+  <!-- foto de fundo fullscreen -->
+  <img src="atleta.jpg" alt="Atleta Luverdense EC" class="hero-bg-foto">
+
+  <!-- gradientes -->
+  <div class="hero-bg-grad"></div>
+  <div class="hero-bg-listras"></div>
+
+  <!-- escudo + badge no topo -->
+  <div class="hero-top-bar">
+    <div class="hero-escudo-wrap r">
+      <img src="escudo.png" alt="Luverdense Esporte Clube">
+    </div>
+    <div class="hero-badge-prop r">Proposta Comercial &nbsp;·&nbsp; Temporada 2027</div>
+  </div>
+
+  <!-- conteúdo principal -->
+  <div class="hero-content">
+    <div class="hero-eyebrow r">Luverdense Esporte Clube &nbsp;×&nbsp; Syngenta Biologicals</div>
+
+    <h1 class="hero-title r">
+      <span class="linha-blue">Nascido no agro.</span>
+      O futebol que<br>
+      fala a língua<br>
+      do <em>produtor.</em>
+    </h1>
+
+    <p class="hero-body r">
+      Lucas do Rio Verde, Mato Grosso. Uma cidade movida pelo agronegócio — e um clube que carrega essa identidade em cada jogo, em cada torcedor, em cada conquista.
+    </p>
+
+    <div class="hero-actions r">
+      <a href="#cta" class="btn btn-solid">
+        <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 1l5 5-5 5M1 6h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Ver a oportunidade
+      </a>
+      <a href="#" class="btn btn-outline">Baixar Mídia Kit</a>
+    </div>
+  </div>
+
+  <!-- barra de stats base -->
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="hero-stat-num">[ — ]</span>
+      <div class="hero-stat-info">
+        <span class="hero-stat-label">Seguidores digitais</span>
+        <span class="hero-stat-desc">Instagram + Facebook + YouTube</span>
+      </div>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">800+</span>
+      <div class="hero-stat-info">
+        <span class="hero-stat-label">Crianças no projeto</span>
+        <span class="hero-stat-desc">Impacto social em Lucas do Rio Verde</span>
+      </div>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">4</span>
+      <div class="hero-stat-info">
+        <span class="hero-stat-label">Competições em 2027</span>
+        <span class="hero-stat-desc">Nacional, regional e Centro-Oeste</span>
+      </div>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">2004</span>
+      <div class="hero-stat-info">
+        <span class="hero-stat-label">Fundação do clube</span>
+        <span class="hero-stat-desc">+20 anos de história no agro</span>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- QUEM É O LUVERDENSE -->
+<div class="s s-darker">
+  <div class="s-narrow">
+    <div class="split r">
+      <div>
+        <div class="eyebrow">Identidade</div>
+        <h2 class="sh">Um clube<br><span class="v">nascido</span><br>do agro</h2>
+        <div class="pull-quote">
+          <p>"Nascemos no agro. Crescemos com o agro. E falamos diretamente com quem produz."</p>
+        </div>
+      </div>
+      <div>
+        <p class="body-lg">O Luverdense Esporte Clube foi criado para colocar Lucas do Rio Verde no mapa do futebol brasileiro. Desde a fundação, o clube carrega a identidade de uma cidade movida pela agricultura, pela produção de grãos, pela tecnologia no campo e pelo espírito empreendedor do interior de Mato Grosso.</p>
+        <div class="visual-box" style="margin-top:40px">
+          <div class="visual-box-header">
+            <div class="visual-box-titulo">Luverdense Esporte Clube</div>
+            <div class="visual-box-sub">Fund. 24 jan. 2004 &nbsp;·&nbsp; Lucas do Rio Verde, MT</div>
+          </div>
+          <div class="visual-box-body">
+            <div class="stat-row">
+              <div class="stat-cell">
+                <span class="stat-cell-num">[ — ]</span>
+                <div class="stat-cell-label">Seguidores</div>
+              </div>
+              <div class="stat-cell">
+                <span class="stat-cell-num">[ — ]</span>
+                <div class="stat-cell-label">Alcance mensal</div>
+              </div>
+              <div class="stat-cell">
+                <span class="stat-cell-num">+800</span>
+                <div class="stat-cell-label">Crianças no projeto</div>
+              </div>
+              <div class="stat-cell">
+                <span class="stat-cell-num">4</span>
+                <div class="stat-cell-label">Competições 2027</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VÍNCULO AGRO -->
+<div class="s s-dark">
+  <div class="s-narrow">
+    <div class="eyebrow r">Território</div>
+    <h2 class="sh r" style="margin-bottom:64px">O Luverdense é parte<br>do ecossistema que<br><span class="v">move o campo</span></h2>
+
+    <div class="split r">
+      <div>
+        <p class="body-lg" style="margin-bottom:40px">Lucas do Rio Verde é reconhecida como um dos grandes polos do agronegócio brasileiro, com forte presença de soja, milho, algodão e suinocultura. O Luverdense nasceu nesse contexto e sempre teve o agro como parte essencial da sua identidade.</p>
+
+        <ul class="bullets">
+          <li class="bullet">
+            <div class="bullet-num">01</div>
+            <div class="bullet-content">
+              <strong>Enraizamento territorial</strong>
+              <span>Clube fundado em uma das principais cidades do agronegócio brasileiro.</span>
+            </div>
+          </li>
+          <li class="bullet">
+            <div class="bullet-num">02</div>
+            <div class="bullet-content">
+              <strong>Público qualificado</strong>
+              <span>Torcida formada por produtores rurais, cooperativas, revendas, consultores e decisores do campo.</span>
+            </div>
+          </li>
+          <li class="bullet">
+            <div class="bullet-num">03</div>
+            <div class="bullet-content">
+              <strong>Território estratégico</strong>
+              <span>Presença no coração do agronegócio mato-grossense e centro-oestino.</span>
+            </div>
+          </li>
+          <li class="bullet">
+            <div class="bullet-num">04</div>
+            <div class="bullet-content">
+              <strong>Plataforma de relacionamento</strong>
+              <span>Ambiente autêntico para marcas que querem conversar com o produtor de forma memorável.</span>
+            </div>
+          </li>
+          <li class="bullet">
+            <div class="bullet-num">05</div>
+            <div class="bullet-content">
+              <strong>Ponte emocional</strong>
+              <span>O futebol como elo entre tecnologia agrícola, produtividade, comunidade e orgulho regional.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="territorio-box">
+          <div class="territorio-titulo">Lucas do<br>Rio Verde</div>
+          <div class="territorio-sub">Mato Grosso &nbsp;·&nbsp; Centro-Oeste &nbsp;·&nbsp; Brasil</div>
+          <p class="territorio-desc">Uma das cidades que mais crescem no Brasil — movida pela produção, pela inovação e pelo espírito empreendedor do campo. Polo estratégico do agronegócio nacional.</p>
+          <div class="tags">
+            <span class="tag">Mato Grosso</span>
+            <span class="tag">Centro-Oeste</span>
+            <span class="tag">Polo Agrícola</span>
+            <span class="tag">Maior produtor de grãos</span>
+          </div>
+
+          <!-- Ema — mascote do LEC, símbolo do cerrado -->
+          <div style="margin-top:28px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;gap:14px;">
+            <img src="ema.png" alt="Ema — mascote Luverdense" style="width:52px;height:52px;object-fit:contain;opacity:0.85;filter:brightness(0) invert(1) opacity(0.5);">
+            <div>
+              <div style="font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:3px;">Mascote</div>
+              <div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:rgba(255,255,255,0.6);letter-spacing:0.5px;">A Ema do Cerrado</div>
+            </div>
+          </div>
+
+          <div class="culturas">
+            <div class="cultura">
+              <div class="cultura-icon">
+                <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <ellipse cx="16" cy="12" rx="5" ry="10" fill="rgba(110,212,138,0.3)" transform="rotate(0 16 12)"/>
+                  <line x1="16" y1="22" x2="16" y2="30" stroke="rgba(110,212,138,0.5)" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <div class="cultura-nome">Soja</div>
+            </div>
+            <div class="cultura">
+              <div class="cultura-icon">
+                <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="13" y="2" width="6" height="22" rx="3" fill="rgba(110,212,138,0.3)"/>
+                  <line x1="16" y1="24" x2="16" y2="30" stroke="rgba(110,212,138,0.5)" stroke-width="1.5"/>
+                  <ellipse cx="21" cy="8" rx="5" ry="2.5" fill="rgba(110,212,138,0.2)" transform="rotate(-20 21 8)"/>
+                </svg>
+              </div>
+              <div class="cultura-nome">Milho</div>
+            </div>
+            <div class="cultura">
+              <div class="cultura-icon">
+                <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M16 4 Q22 10 20 18 Q16 24 16 28 Q16 24 12 18 Q10 10 16 4Z" fill="rgba(110,212,138,0.3)"/>
+                  <line x1="16" y1="28" x2="16" y2="30" stroke="rgba(110,212,138,0.5)" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <div class="cultura-nome">Algodão</div>
+            </div>
+            <div class="cultura">
+              <div class="cultura-icon">
+                <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <ellipse cx="16" cy="17" rx="9" ry="7" fill="rgba(110,212,138,0.3)"/>
+                  <ellipse cx="16" cy="13" rx="6" ry="5" fill="rgba(110,212,138,0.2)"/>
+                </svg>
+              </div>
+              <div class="cultura-nome">Suinocultura</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- POR QUE SYNGENTA -->
+<div class="s s-darker">
+  <div class="s-narrow">
+    <div class="split-reverse split r">
+      <div>
+        <div class="eyebrow">Conexão Estratégica</div>
+        <h2 class="sh">A Syngenta<br>no centro da<br>conversa com<br><span class="v">quem produz</span></h2>
+      </div>
+      <div>
+        <p class="body-lg" style="margin-bottom:24px">A Syngenta Biologicals oferece soluções biológicas para um agro mais produtivo e sustentável — biocontroladores, bioativadores, inoculantes e soluções de nutrição. Tecnologias desenvolvidas para apoiar o produtor em cada etapa do ciclo produtivo.</p>
+        <p class="body-md">O Luverdense oferece à Syngenta um ambiente de alta afinidade para apresentar essas soluções ao público que vive o desafio de produzir mais com eficiência. Em um clube que nasceu no agro, a marca passa a fazer parte da narrativa de quem constrói o futuro do campo.</p>
+      </div>
+    </div>
+
+    <ul class="bullets r" style="margin-top:64px">
+      <li class="bullet">
+        <div class="bullet-num">01</div>
+        <div class="bullet-content">
+          <strong>Associação de marca autentica</strong>
+          <span>Syngenta Biologicals ligada a uma marca regional forte e à identidade do agronegócio brasileiro.</span>
+        </div>
+      </li>
+      <li class="bullet">
+        <div class="bullet-num">02</div>
+        <div class="bullet-content">
+          <strong>Ativação multicanal</strong>
+          <span>Presença em jogos, estádio, redes sociais, conteúdo digital, eventos e ações de campo.</span>
+        </div>
+      </li>
+      <li class="bullet">
+        <div class="bullet-num">03</div>
+        <div class="bullet-content">
+          <strong>Comunicação sobre biológicos</strong>
+          <span>Plataforma emocional para apresentar os benefícios do portfólio Syngenta Biologicals com identificação local.</span>
+        </div>
+      </li>
+      <li class="bullet">
+        <div class="bullet-num">04</div>
+        <div class="bullet-content">
+          <strong>Ciência com pertencimento</strong>
+          <span>Campanhas que conectam inovação, produtividade e sustentabilidade ao universo do campo.</span>
+        </div>
+      </li>
+      <li class="bullet">
+        <div class="bullet-num">05</div>
+        <div class="bullet-content">
+          <strong>Visibilidade de temporada</strong>
+          <span>Presença contínua ao longo de toda a temporada esportiva — regional e nacional.</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!-- FAIXA UNIFORME / CAMISA -->
+<div class="camisa-section">
+  <div class="camisa-esq">
+    <div class="eyebrow eyebrow-branco r">Plataforma Visual</div>
+    <h2 class="sh r" style="color:var(--w);margin-bottom:28px">O manto é<br>a mídia.</h2>
+    <p class="body-md r" style="color:rgba(255,255,255,0.6);margin-bottom:0">Sua marca estará presente em cada jogo, em cada transmissão, em cada foto compartilhada pelos torcedores. O uniforme do Luverdense é um veículo de comunicação que percorre estádios, redes sociais e o cotidiano do produtor rural.</p>
+
+    <ul class="ativacoes-lista r">
+      <li class="ativacao">
+        <div class="ativacao-line"></div>
+        <div class="ativacao-text">
+          <strong>Master / Naming Rights</strong>
+          Posição de destaque máximo — frente da camisa e identidade do clube.
+        </div>
+      </li>
+      <li class="ativacao">
+        <div class="ativacao-line"></div>
+        <div class="ativacao-text">
+          <strong>Patrocínio de uniforme</strong>
+          Presença em camisas, agasalhos e materiais em todas as competições.
+        </div>
+      </li>
+      <li class="ativacao">
+        <div class="ativacao-line"></div>
+        <div class="ativacao-text">
+          <strong>Materiais esportivos</strong>
+          Logos em equipamentos, bandeiras e materiais de comunicação do clube.
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="camisa-dir">
+    <!-- Imagem real do atleta/uniforme -->
+    <img src="atleta.jpg"
+         alt="Atleta Luverdense EC com uniforme 2027"
+         class="camisa-foto-real"
+         onerror="this.style.display='none'; document.getElementById('camisa-placeholder').style.display='flex'">
+
+    <!-- Fallback SVG -->
+    <div id="camisa-placeholder" class="camisa-visual" style="display:none">
+      <div class="camisa-svg-wrap">
+        <svg viewBox="0 0 220 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M55 30 L0 80 L30 95 L30 240 L190 240 L190 95 L220 80 L165 30 C155 50 110 56 110 56 C110 56 65 50 55 30Z" fill="#1a5c2e" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+          <line x1="80" y1="56" x2="80" y2="240" stroke="rgba(110,212,138,0.1)" stroke-width="1.5"/>
+          <line x1="110" y1="56" x2="110" y2="240" stroke="rgba(110,212,138,0.1)" stroke-width="1.5"/>
+          <line x1="140" y1="56" x2="140" y2="240" stroke="rgba(110,212,138,0.1)" stroke-width="1.5"/>
+          <path d="M80 30 C85 42 95 48 110 48 C125 48 135 42 140 30" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+          <rect x="88" y="80" width="34" height="34" rx="2" fill="rgba(255,255,255,0.05)" stroke="rgba(110,212,138,0.3)" stroke-width="1"/>
+          <text x="105" y="102" text-anchor="middle" fill="rgba(110,212,138,0.5)" font-family="Montserrat,sans-serif" font-weight="900" font-size="8" letter-spacing="0.5">LEC</text>
+          <!-- área patrocinador master (frente) -->
+          <rect x="68" y="128" width="84" height="28" rx="2" fill="rgba(45,140,71,0.08)" stroke="rgba(45,140,71,0.2)" stroke-width="1" stroke-dasharray="4 3"/>
+          <text x="110" y="147" text-anchor="middle" fill="rgba(110,212,138,0.3)" font-family="Montserrat,sans-serif" font-weight="700" font-size="8" letter-spacing="2">SYNGENTA</text>
+          <ellipse cx="110" cy="248" rx="52" ry="6" fill="rgba(0,0,0,0.3)"/>
+        </svg>
+      </div>
+      <div class="camisa-label">Inserir mockup do uniforme</div>
+    </div>
+  </div>
+</div>
+
+<!-- TEMPORADA 2027 -->
+<div class="s s-dark">
+  <div class="s-narrow">
+    <div style="text-align:center;margin-bottom:64px" class="r">
+      <div class="eyebrow" style="justify-content:center">Calendário</div>
+      <h2 class="sh">Uma temporada com<br><span class="v">palco</span> para a sua marca</h2>
+      <p class="body-md" style="max-width:520px;margin:20px auto 0">Em 2027, o Luverdense disputará as principais competições do calendário, ampliando a exposição da marca parceira dentro e fora de Mato Grosso.</p>
+    </div>
+
+    <div class="comp-grid r">
+      <div class="comp-card">
+        <div class="comp-idx">01</div>
+        <div class="comp-scope">Nacional</div>
+        <div class="comp-nome">Copa do Brasil 2027</div>
+        <div class="comp-desc">Visibilidade nacional e presença em confrontos de grande alcance, com transmissão em todo o país.</div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-idx">02</div>
+        <div class="comp-scope">Nacional</div>
+        <div class="comp-nome">Série D — Campeonato Brasileiro 2027</div>
+        <div class="comp-desc">Competição nacional com exposição em todo o território brasileiro ao longo de toda a temporada.</div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-idx">03</div>
+        <div class="comp-scope">Regional</div>
+        <div class="comp-nome">Campeonato Mato-Grossense 2027</div>
+        <div class="comp-desc">Forte conexão regional e proximidade com o público de Mato Grosso e do agronegócio local.</div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-idx">04</div>
+        <div class="comp-scope">Centro-Oeste</div>
+        <div class="comp-nome">Copa Centro-Oeste 2027</div>
+        <div class="comp-desc">Presença estratégica no coração do agronegócio brasileiro, conectando a marca ao produtor regional.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="strip">
+  <div class="strip-text r">
+    Quatro competições. <span class="v">Um único palco</span><br>para conectar a Syngenta ao agro.
+  </div>
+</div>
+
+<!-- IMPACTO SOCIAL -->
+<div class="s s-darker">
+  <div class="s-narrow">
+    <div class="social-grid r">
+      <div>
+        <div class="eyebrow">Responsabilidade Social</div>
+        <span class="numero-grande">800+</span>
+        <div class="numero-label">Crianças atendidas<br>pelo projeto social em<br>Lucas do Rio Verde</div>
+      </div>
+      <div>
+        <h2 class="sh" style="margin-bottom:24px">Mais do que<br>futebol: um projeto<br>que transforma<br><span class="v">vidas</span></h2>
+        <p class="body-md">O Luverdense mantém um projeto social que atende mais de 800 crianças em Lucas do Rio Verde, usando o esporte como ferramenta de formação, inclusão, disciplina, saúde e oportunidades para a nova geração.</p>
+        <div class="blockquote">
+          <p>Ao caminhar com o Luverdense, a Syngenta reafirma seu compromisso com o desenvolvimento das pessoas e das comunidades que sustentam o agro brasileiro. Uma parceria que une tecnologia, produção, futuro e impacto social real.</p>
+        </div>
+        <a href="#cta" class="btn btn-solid">Conhecer o projeto social</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OPORTUNIDADES -->
+<div class="s s-dark">
+  <div class="s-narrow">
+    <div style="text-align:center;margin-bottom:64px" class="r">
+      <div class="eyebrow" style="justify-content:center">Plataformas de Ativação</div>
+      <h2 class="sh">Oportunidades de patrocínio<br>para a <span class="v">Syngenta Biologicals</span></h2>
+    </div>
+
+    <div class="op-grid r">
+      <div class="op">
+        <div class="op-num">01</div>
+        <div class="op-title">Master / Naming Rights</div>
+        <div class="op-desc">Posicionamento máximo da marca Syngenta Biologicals como patrocinadora master e identidade do clube.</div>
+      </div>
+      <div class="op">
+        <div class="op-num">02</div>
+        <div class="op-title">Uniforme e materiais esportivos</div>
+        <div class="op-desc">Presença constante da marca em camisas, shorts, agasalhos e demais materiais em todas as competições.</div>
+      </div>
+      <div class="op">
+        <div class="op-num">03</div>
+        <div class="op-title">Estádio e dias de jogo</div>
+        <div class="op-desc">Placas de publicidade, telões, naming do estádio, ativações e experiências em todos os jogos da temporada.</div>
+      </div>
+      <div class="op">
+        <div class="op-num">04</div>
+        <div class="op-title">Conteúdo digital co-branded</div>
+        <div class="op-desc">Produção de conteúdo para redes sociais do clube com integração da marca Syngenta Biologicals.</div>
+      </div>
+      <div class="op">
+        <div class="op-num">05</div>
+        <div class="op-title">Relacionamento com o agro</div>
+        <div class="op-desc">Campanhas com produtores, revendas, cooperativas e distribuidores — o núcleo do mercado rural.</div>
+      </div>
+      <div class="op">
+        <div class="op-num">06</div>
+        <div class="op-title">Eventos e dias de campo</div>
+        <div class="op-desc">Eventos exclusivos, clínicas, dias de campo e experiências que conectam o futebol à inovação agrícola.</div>
+      </div>
+      <div class="op">
+        <div class="op-num">07</div>
+        <div class="op-title">Sustentabilidade e biológicos</div>
+        <div class="op-desc">Ativações ligadas a sustentabilidade, manejo responsável, inovação e portfólio Syngenta Biologicals.</div>
+      </div>
+      <div class="op">
+        <div class="op-num">08</div>
+        <div class="op-title">Mídia e transmissões</div>
+        <div class="op-desc">Presença em materiais de imprensa, transmissões, entrevistas e cobertura esportiva regional e nacional.</div>
+      </div>
+      <div class="op">
+        <div class="op-num">09</div>
+        <div class="op-title">Ações sociais e comunidade</div>
+        <div class="op-desc">Iniciativas com as crianças do projeto social do Luverdense, fortalecendo o impacto comunitário da Syngenta.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA FINAL -->
+<div class="cta-section" id="cta">
+  <div class="cta-bg-lines"></div>
+  <div class="cta-content">
+    <div class="eyebrow eyebrow-branco r" style="justify-content:center">Proposta de parceria</div>
+    <h2 class="cta-title r">
+      Juntos, podemos<br>cultivar<br><span class="v">produtividade,</span><br>inovação e futuro.
+    </h2>
+    <p class="cta-body r">
+      O Luverdense é a plataforma ideal para a Syngenta fortalecer sua presença no Centro-Oeste, gerar conexão com o produtor e transformar a comunicação sobre biológicos em uma experiência próxima, confiável e inspiradora.
+    </p>
+    <div class="cta-actions r">
+      <a href="mailto:comercial@luverdense.com.br" class="btn btn-dark">
+        <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 1l5 5-5 5M1 6h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Solicitar apresentação comercial
+      </a>
+      <a href="#" class="btn btn-ghost">Baixar Mídia Kit Completo</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-logo">
+        <div class="footer-mono"><img src="escudo.png" alt="LEC"></div>
+        <div class="footer-brand-titulo">Luverdense Esporte Clube</div>
+      </div>
+      <p class="footer-brand-desc">O clube que nasceu no agro. Lucas do Rio Verde, Mato Grosso — Fundado em 24 de janeiro de 2004.</p>
+    </div>
+
+    <div>
+      <div class="footer-col-label">Contato Comercial</div>
+      <div class="footer-info-item">
+        <div class="footer-info-chave">E-mail</div>
+        <div class="footer-info-val">comercial@luverdense.com.br</div>
+      </div>
+      <div class="footer-info-item">
+        <div class="footer-info-chave">Telefone / WhatsApp</div>
+        <div class="footer-info-val">[ · · · · · · · · · ]</div>
+      </div>
+      <div class="footer-info-item">
+        <div class="footer-info-chave">Responsável</div>
+        <div class="footer-info-val">[ Nome ]</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="footer-col-label">Mídia Kit</div>
+      <div class="footer-info-item">
+        <div class="footer-info-chave">Acesso</div>
+        <div class="footer-info-val">Apresentação comercial sob solicitação</div>
+      </div>
+      <div class="qr-box">
+        <span>QR Code<br>Mídia Kit</span>
+      </div>
+    </div>
+  </div>
+
+  <hr class="footer-line">
+
+  <div class="footer-bottom">
+    <p class="footer-aviso">
+      * Números de audiência, seguidores, alcance digital, cotas e valores comerciais disponíveis em apresentação comercial detalhada. Dados atualizados conforme calendário oficial CBF/FFMT 2027.
+    </p>
+    <div class="footer-syn">
+      <span class="footer-syn-label">Proposta para</span>
+      <div class="footer-syn-logo">SYNGENTA</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const els = document.querySelectorAll('.r');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('in'), i * 50);
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+els.forEach(el => obs.observe(el));
+
+// Nav behavior
+const nav = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+  nav.style.borderBottomColor = window.scrollY > 40
+    ? 'rgba(45,140,71,0.3)'
+    : 'rgba(45,140,71,0.18)';
+});
+</script>
+</body>
+</html>
