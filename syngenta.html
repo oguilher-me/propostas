@@ -10,7 +10,7 @@
   /* ── Paleta oficial Luverdense Esporte Clube ── */
   --gorgeous:  #2A7832;   /* Gorgeous Green  — verde escuro institucional */
   --cocktail:  #8EBE21;   /* Cocktail Green  — verde lima vibrante */
-  --blue:      #013A40;   /* Artist Blue     — azul petróleo escuro */
+  --v-escuro:  #1a3d20;   /* verde muito escuro — derivado de Gorgeous Green */
   --seduction: #3CAA36;   /* Green Seduction — verde médio */
   --smoke:     #F2F2F2;   /* White Smoke     — off-white institucional */
   --branco:    #ffffff;
@@ -145,26 +145,26 @@ nav {
   );
 }
 
-/* conteúdo principal */
+/* conteúdo principal — compacto para caber na viewport */
 .hero-content {
   position: relative; z-index: 3;
   flex: 1;
   display: flex; flex-direction: column; justify-content: flex-end;
-  padding: 0 80px 56px;
-  padding-top: 160px;
-  max-width: 760px;
+  padding: 0 80px 36px;
+  padding-top: 128px;
+  max-width: 700px;
 }
 
 /* linha topo: escudo + badge */
 .hero-top-bar {
   position: absolute; top: 0; left: 0; right: 0; z-index: 4;
   display: flex; align-items: center; justify-content: space-between;
-  padding: 88px 80px 0;
+  padding: 76px 80px 0;
   pointer-events: none;
 }
 
 .hero-escudo-wrap img {
-  width: 80px; height: 80px;
+  width: 56px; height: 56px;
   object-fit: contain;
   filter: drop-shadow(0 4px 20px rgba(0,0,0,0.5));
 }
@@ -186,49 +186,56 @@ nav {
   font-size: 9px; font-weight: 700;
   letter-spacing: 4px; text-transform: uppercase;
   color: var(--cocktail);
-  margin-bottom: 20px;
+  margin-bottom: 14px;
   display: flex; align-items: center; gap: 12px;
   opacity: 0.9;
 }
 .hero-eyebrow::before {
   content: '';
-  display: block; width: 36px; height: 1.5px;
+  display: block; width: 28px; height: 1.5px;
   background: var(--cocktail);
 }
 
-/* título massivo */
+/* título — cabe na tela sem scroll */
 h1.hero-title {
-  font-size: clamp(44px, 6.5vw, 88px);
+  font-size: clamp(32px, 4.2vw, 60px);
   font-weight: 900;
-  line-height: 0.9;
-  letter-spacing: -3px;
+  line-height: 0.95;
+  letter-spacing: -1.5px;
   text-transform: uppercase;
-  margin-bottom: 28px;
+  margin-bottom: 20px;
   color: var(--branco);
 }
-h1.hero-title em {
-  font-style: normal;
-  color: var(--cocktail);
-}
+
+/* "NASCIDO NO AGRO" — linha de apoio acima, fina e discreta */
 h1.hero-title .linha-blue {
-  color: rgba(255,255,255,0.18);
+  color: rgba(255,255,255,0.22);
   display: block;
-  font-size: 0.55em;
-  letter-spacing: 4px;
+  font-size: 0.42em;
+  letter-spacing: 5px;
   font-weight: 300;
   text-transform: uppercase;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
   font-style: normal;
+}
+
+/* destaque verde com fonte variada — Montserrat Italic Heavy */
+h1.hero-title em {
+  font-style: italic;
+  font-weight: 900;
+  color: var(--cocktail);
+  /* leve diferenciação tipográfica: tracking mais apertado */
+  letter-spacing: -2.5px;
 }
 
 /* subtítulo */
 .hero-body {
-  font-size: 15px; font-weight: 300;
-  line-height: 1.8; color: rgba(255,255,255,0.5);
-  max-width: 480px;
-  margin-bottom: 44px;
+  font-size: 13px; font-weight: 300;
+  line-height: 1.75; color: rgba(255,255,255,0.45);
+  max-width: 440px;
+  margin-bottom: 28px;
   border-left: 2px solid var(--seduction);
-  padding-left: 20px;
+  padding-left: 16px;
 }
 
 /* botões */
@@ -245,27 +252,27 @@ h1.hero-title .linha-blue {
 
 .hero-stat {
   flex: 1;
-  padding: 24px 36px;
+  padding: 18px 28px;
   border-right: 1px solid rgba(255,255,255,0.06);
-  display: flex; align-items: center; gap: 20px;
+  display: flex; align-items: center; gap: 16px;
 }
 .hero-stat:last-child { border-right: none; }
 
 .hero-stat-num {
   font-family: 'Montserrat', sans-serif;
-  font-weight: 900; font-size: 28px;
-  color: var(--cocktail); letter-spacing: -1px;
+  font-weight: 900; font-size: 22px;
+  color: var(--cocktail); letter-spacing: -0.5px;
   line-height: 1; white-space: nowrap;
 }
 
 .hero-stat-info { display: flex; flex-direction: column; }
 .hero-stat-label {
-  font-size: 10px; font-weight: 500;
+  font-size: 9px; font-weight: 500;
   letter-spacing: 1.5px; text-transform: uppercase;
   color: rgba(255,255,255,0.35);
 }
 .hero-stat-desc {
-  font-size: 11px; color: rgba(255,255,255,0.55);
+  font-size: 10px; color: rgba(255,255,255,0.5);
   margin-top: 2px; line-height: 1.3;
 }
 
@@ -274,7 +281,7 @@ h1.hero-title .linha-blue {
   font-family: 'Montserrat', sans-serif;
   font-weight: 700; font-size: 10px;
   letter-spacing: 2px; text-transform: uppercase;
-  padding: 15px 30px; border-radius: 2px;
+  padding: 12px 24px; border-radius: 2px;
   display: inline-flex; align-items: center; gap: 8px;
   transition: all 0.2s;
   cursor: pointer; border: none;
@@ -299,7 +306,7 @@ h1.hero-title .linha-blue {
 .s-dark { background: var(--k); }
 .s-darker { background: var(--k2); }
 .s-green { background: var(--gorgeous); }
-.s-blue  { background: var(--blue); }
+.s-blue  { background: var(--v1); }
 
 .eyebrow {
   font-family: 'Montserrat', sans-serif;
@@ -412,7 +419,7 @@ h2.sh .w { color: var(--w); }
 }
 
 .visual-box-header {
-  background: var(--blue);
+  background: var(--gorgeous);
   padding: 32px 36px 28px;
 }
 
@@ -462,7 +469,7 @@ h2.sh .w { color: var(--w); }
 
 /* ─── FAIXA COMPLETA ─── */
 .strip {
-  background: var(--blue);
+  background: var(--v1);
   padding: 48px 80px;
   display: flex; align-items: center; justify-content: center;
 }
@@ -595,7 +602,7 @@ h2.sh .w { color: var(--w); }
 }
 
 .camisa-esq {
-  background: var(--blue);  /* Artist Blue */
+  background: var(--v1);
   padding: 80px 56px;
   display: flex; flex-direction: column; justify-content: center;
 }
@@ -666,37 +673,102 @@ h2.sh .w { color: var(--w); }
 }
 
 /* ─── IMPACTO SOCIAL ─── */
-.social-grid {
-  display: grid; grid-template-columns: 1fr 1fr;
-  gap: 80px; align-items: center;
+.social-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 640px;
+}
+
+/* esquerda: fotos */
+.social-fotos {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.social-foto {
+  position: relative; overflow: hidden;
+}
+
+.social-foto img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+  display: block;
+}
+
+.social-foto:hover img { transform: scale(1.03); }
+
+/* overlay sutil sobre as fotos */
+.social-foto::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(9,16,10,0.5) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* direita: conteúdo */
+.social-conteudo {
+  background: var(--k2);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 72px 64px;
 }
 
 .numero-grande {
   font-family: 'Montserrat', sans-serif;
   font-weight: 900;
-  font-size: clamp(80px, 12vw, 136px);
-  color: var(--v4); line-height: 0.85;
+  font-size: clamp(72px, 10vw, 120px);
+  color: var(--cocktail); line-height: 0.85;
   letter-spacing: -4px;
   display: block;
+  margin-bottom: 8px;
 }
 
 .numero-label {
   font-family: 'Montserrat', sans-serif;
-  font-weight: 700; font-size: 13px;
+  font-weight: 700; font-size: 11px;
   letter-spacing: 3px; text-transform: uppercase;
-  color: var(--g3); margin-top: 12px;
-  line-height: 1.4;
+  color: var(--g3);
+  line-height: 1.5; margin-bottom: 36px;
 }
 
 .blockquote {
-  margin: 32px 0;
-  padding: 24px 0;
+  margin: 28px 0;
+  padding: 20px 0;
   border-top: 1px solid rgba(255,255,255,0.08);
   border-bottom: 1px solid rgba(255,255,255,0.08);
 }
 
 .blockquote p {
-  font-size: 15px; line-height: 1.7; color: var(--g3);
+  font-size: 14px; line-height: 1.75; color: var(--g3);
+}
+
+/* mini stats do projeto */
+.projeto-stats {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.05);
+  margin-bottom: 32px;
+}
+
+.projeto-stat {
+  background: var(--k3);
+  padding: 20px;
+}
+
+.projeto-stat-num {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900; font-size: 22px;
+  color: var(--cocktail); letter-spacing: -0.5px;
+  display: block; margin-bottom: 4px;
+}
+
+.projeto-stat-label {
+  font-size: 10px; font-weight: 500;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--g2);
 }
 
 /* ─── OPORTUNIDADES ─── */
@@ -907,7 +979,9 @@ footer {
   .hero-stats { flex-wrap: wrap; }
   .hero-stat { flex: 1 1 48%; padding: 20px 24px; }
   .s { padding: 72px 32px; }
-  .split, .split-reverse, .social-grid, .camisa-section { grid-template-columns: 1fr; gap: 48px; }
+  .split, .split-reverse, .camisa-section, .social-section { grid-template-columns: 1fr; gap: 0; }
+  .social-fotos { min-height: 400px; grid-template-rows: 1fr 1fr; }
+  .social-conteudo { padding: 56px 32px; }
   .split-reverse { direction: ltr; }
   .camisa-esq, .camisa-dir { padding: 56px 32px; }
   .comp-grid { grid-template-columns: 1fr; }
@@ -978,10 +1052,10 @@ footer {
   <!-- barra de stats base -->
   <div class="hero-stats">
     <div class="hero-stat">
-      <span class="hero-stat-num">[ — ]</span>
+      <span class="hero-stat-num">+80k</span>
       <div class="hero-stat-info">
         <span class="hero-stat-label">Seguidores digitais</span>
-        <span class="hero-stat-desc">Instagram + Facebook + YouTube</span>
+        <span class="hero-stat-desc">Instagram + Facebook</span>
       </div>
     </div>
     <div class="hero-stat">
@@ -1030,12 +1104,12 @@ footer {
           <div class="visual-box-body">
             <div class="stat-row">
               <div class="stat-cell">
-                <span class="stat-cell-num">[ — ]</span>
+                <span class="stat-cell-num">+80k</span>
                 <div class="stat-cell-label">Seguidores</div>
               </div>
               <div class="stat-cell">
-                <span class="stat-cell-num">[ — ]</span>
-                <div class="stat-cell-label">Alcance mensal</div>
+                <span class="stat-cell-num">1M+</span>
+                <div class="stat-cell-label">Pico de views / Instagram</div>
               </div>
               <div class="stat-cell">
                 <span class="stat-cell-num">+800</span>
@@ -1328,23 +1402,43 @@ footer {
 </div>
 
 <!-- IMPACTO SOCIAL -->
-<div class="s s-darker">
-  <div class="s-narrow">
-    <div class="social-grid r">
-      <div>
-        <div class="eyebrow">Responsabilidade Social</div>
-        <span class="numero-grande">800+</span>
-        <div class="numero-label">Crianças atendidas<br>pelo projeto social em<br>Lucas do Rio Verde</div>
+<div class="social-section">
+  <!-- fotos reais do projeto -->
+  <div class="social-fotos">
+    <div class="social-foto">
+      <img src="projeto1.jpg" alt="Escolinha Luverdense — foto do projeto social">
+    </div>
+    <div class="social-foto">
+      <img src="projeto2.jpg" alt="Escolinha Luverdense — crianças no estádio">
+    </div>
+  </div>
+
+  <!-- conteúdo -->
+  <div class="social-conteudo">
+    <div class="eyebrow eyebrow-branco r">Responsabilidade Social</div>
+    <h2 class="sh r" style="margin-bottom:16px">Mais do que<br>futebol.<br><span class="v">Vidas</span><br>transformadas.</h2>
+
+    <span class="numero-grande r">800+</span>
+    <div class="numero-label r">Crianças atendidas pela<br>Escolinha Luverdense</div>
+
+    <div class="projeto-stats r">
+      <div class="projeto-stat">
+        <span class="projeto-stat-num">5</span>
+        <div class="projeto-stat-label">Polos</div>
       </div>
-      <div>
-        <h2 class="sh" style="margin-bottom:24px">Mais do que<br>futebol: um projeto<br>que transforma<br><span class="v">vidas</span></h2>
-        <p class="body-md">O Luverdense mantém um projeto social que atende mais de 800 crianças em Lucas do Rio Verde, usando o esporte como ferramenta de formação, inclusão, disciplina, saúde e oportunidades para a nova geração.</p>
-        <div class="blockquote">
-          <p>Ao caminhar com o Luverdense, a Syngenta reafirma seu compromisso com o desenvolvimento das pessoas e das comunidades que sustentam o agro brasileiro. Uma parceria que une tecnologia, produção, futuro e impacto social real.</p>
-        </div>
-        <a href="#cta" class="btn btn-solid">Conhecer o projeto social</a>
+      <div class="projeto-stat">
+        <span class="projeto-stat-num">4–17</span>
+        <div class="projeto-stat-label">Faixa etária</div>
       </div>
     </div>
+
+    <p class="body-md r">O Luverdense usa o esporte como ferramenta de formação, inclusão, disciplina e oportunidade para a nova geração de Lucas do Rio Verde. Ao lado do clube, a Syngenta investe no futuro das comunidades que sustentam o agro brasileiro.</p>
+
+    <div class="blockquote r">
+      <p>Uma parceria que vai além da visibilidade — conecta a marca Syngenta a valores reais: comunidade, formação humana e compromisso com as gerações que vão cultivar o campo amanhã.</p>
+    </div>
+
+    <a href="#cta" class="btn btn-solid r">Conhecer o projeto social</a>
   </div>
 </div>
 
@@ -1446,11 +1540,11 @@ footer {
       </div>
       <div class="footer-info-item">
         <div class="footer-info-chave">Telefone / WhatsApp</div>
-        <div class="footer-info-val">[ · · · · · · · · · ]</div>
+        <div class="footer-info-val">(42) 98417-6616</div>
       </div>
       <div class="footer-info-item">
         <div class="footer-info-chave">Responsável</div>
-        <div class="footer-info-val">[ Nome ]</div>
+        <div class="footer-info-val">Guilherme Santiago</div>
       </div>
     </div>
 
@@ -1470,7 +1564,7 @@ footer {
 
   <div class="footer-bottom">
     <p class="footer-aviso">
-      * Números de audiência, seguidores, alcance digital, cotas e valores comerciais disponíveis em apresentação comercial detalhada. Dados atualizados conforme calendário oficial CBF/FFMT 2027.
+      * Cotas, valores comerciais e dados de audiência detalhados disponíveis em apresentação comercial. Dados atualizados conforme calendário oficial CBF/FFMT 2027.
     </p>
     <div class="footer-syn">
       <span class="footer-syn-label">Proposta para</span>
