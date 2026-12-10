@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luverdense 2027</title>
+<meta name="claude:search" content="Site do mídia kit 2027 do Luverdense Esporte Clube, de Lucas do Rio Verde (MT). Apresenta história, audiência, espaços de patrocínio na camisa, propriedades do estádio Passo das Emas, propostas de investimento e contatos comerciais. Experiência editorial cinematográfica em verde e teal, com scroll animado, relógio de partida e hero em WebGL. Também pode ser chamado de apresentação comercial, proposta de patrocínio ou media kit do Verdão do Norte.">
+<meta name="description" content="Mídia Kit 2027 do Luverdense Esporte Clube: audiência, propriedades de patrocínio, propostas de investimento e contrapartidas sociais. A camisa que a cidade veste.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Luverdense 2027 — A camisa que a cidade veste">
+<meta property="og:description" content="Mídia Kit 2027 do Luverdense Esporte Clube. Quatro competições, audiência estadual e nacional e espaços de marca no Passo das Emas.">
+<meta property="og:image" content="img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Luverdense 2027 — A camisa que a cidade veste">
+<meta name="twitter:description" content="Mídia Kit 2027 do Luverdense Esporte Clube. Quatro competições, audiência estadual e nacional e espaços de marca no Passo das Emas.">
+<meta name="twitter:image" content="img/og.jpg">
+<meta name="theme-color" content="#001b1f">
+<link rel="icon" href="img/ema.png">
+<link rel="artifact-thumbnail" href="img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<!-- ============ PRELOADER ============ -->
+<div class="preloader" id="preloader" role="status" aria-label="Carregando">
+  <div class="pre__field" aria-hidden="true">
+    <span class="pre__line pre__line--mid"></span>
+    <span class="pre__circle"></span>
+  </div>
+  <img class="pre__crest" src="img/escudo.png" alt="">
+  <p class="pre__word" aria-hidden="true"><span>Apito</span> <span>inicial.</span></p>
+  <p class="pre__meta mono">LUVERDENSE ESPORTE CLUBE · TEMPORADA 2027</p>
+  <div class="pre__bar"><i></i></div>
+  <button class="pre__skip mono" type="button" id="skipIntro">Pular intro</button>
+</div>
+
+<!-- ============ CHROME ============ -->
+<div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__ball"></span><span class="cursor__label mono"></span></div>
+
+<header class="topbar">
+  <a class="topbar__crest" href="#hero" data-magnetic aria-label="Início">
+    <img src="img/escudo.png" alt="Escudo do Luverdense Esporte Clube" id="crestEgg">
+  </a>
+  <div class="clock mono" aria-hidden="true">
+    <span class="clock__min" id="clockMin">00</span><span class="clock__tick">'</span>
+    <span class="clock__track"><i id="clockFill"></i></span>
+  </div>
+  <div class="topbar__right">
+    <button class="btn-ghost mono" type="button" id="soundBtn" aria-pressed="false">SOM: OFF</button>
+    <button class="btn-ghost mono" type="button" id="motionBtn" aria-pressed="true">MOTION: ON</button>
+    <button class="menu-btn mono" type="button" id="menuBtn" aria-expanded="false" aria-controls="menu">
+      <span class="menu-btn__lines" aria-hidden="true"><i></i><i></i></span> MENU
+    </button>
+  </div>
+</header>
+
+<nav class="menu" id="menu" aria-label="Seções" hidden>
+  <ol class="menu__list">
+    <li><a href="#clube"><span class="mono">05'</span> O clube</a></li>
+    <li><a href="#trajetoria"><span class="mono">15'</span> Trajetória</a></li>
+    <li><a href="#territorio"><span class="mono">25'</span> Território</a></li>
+    <li><a href="#temporada"><span class="mono">35'</span> 2026</a></li>
+    <li><a href="#calendario"><span class="mono">45'</span> Calendário 2027</a></li>
+    <li><a href="#audiencia"><span class="mono">60'</span> Audiência</a></li>
+    <li><a href="#camisa"><span class="mono">70'</span> A camisa</a></li>
+    <li><a href="#estadio"><span class="mono">75'</span> Estádio</a></li>
+    <li><a href="#investimento"><span class="mono">85'</span> Investimento</a></li>
+    <li><a href="#contato"><span class="mono">90'</span> Contato</a></li>
+  </ol>
+  <p class="menu__foot mono">LUCAS DO RIO VERDE — MT · DESDE 2004</p>
+</nav>
+
+<main id="top">
+
+<!-- ============ 00' HERO ============ -->
+<section class="hero" id="hero">
+  <canvas class="hero__gl" id="heroGl" aria-hidden="true"></canvas>
+  <div class="hero__photo" aria-hidden="true"><img src="img/hero-atleta.jpg" alt="" data-speed="0.12"></div>
+  <div class="hero__grid" aria-hidden="true"></div>
+  <div class="hero__inner">
+    <p class="eyebrow mono"><span class="dot"></span> MÍDIA KIT 2027 · LUCAS DO RIO VERDE — MT</p>
+    <h1 class="hero__title" data-split>
+      <span class="l">A camisa</span>
+      <span class="l">que a cidade</span>
+      <span class="l l--out">veste.</span>
+    </h1>
+    <p class="hero__lede">O Luverdense é o time de Lucas do Rio Verde. Em 2027 o Verdão do Norte entra em quatro frentes — e leva a sua marca junto, dentro e fora de campo.</p>
+    <div class="hero__cta">
+      <a class="btn" href="#investimento" data-magnetic>Ver investimento</a>
+      <a class="btn btn--line" href="#audiencia" data-magnetic>Audiência do clube</a>
+    </div>
+  </div>
+  <div class="hero__scroll mono" aria-hidden="true">ROLE <span class="hero__scrollbar"></span> 90 MINUTOS</div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__row">
+    <span>COPA DO BRASIL</span><b>·</b><span>BRASILEIRÃO SÉRIE D</span><b>·</b><span>COPA CENTRO-OESTE</span><b>·</b><span>CAMPEONATO MATO-GROSSENSE</span><b>·</b><span>BASE SUB-20 AO SUB-11</span><b>·</b>
+    <span>COPA DO BRASIL</span><b>·</b><span>BRASILEIRÃO SÉRIE D</span><b>·</b><span>COPA CENTRO-OESTE</span><b>·</b><span>CAMPEONATO MATO-GROSSENSE</span><b>·</b><span>BASE SUB-20 AO SUB-11</span><b>·</b>
+  </div>
+</div>
+
+<!-- ============ 05' O CLUBE ============ -->
+<section class="sec sec--light" id="clube" data-min="5">
+  <div class="sec__head">
+    <p class="eyebrow mono"><span class="idx">01</span> O CLUBE</p>
+    <h2 class="h-giant" data-split><span class="l">O Verdão</span> <span class="l accent">do Norte.</span></h2>
+  </div>
+  <div class="clube__grid">
+    <div class="clube__text">
+      <p class="lede" data-fade>Mais do que um time de futebol: a paixão de uma cidade e o orgulho de um estado.</p>
+      <p data-fade>Fundado em 2004 em Lucas do Rio Verde, o Luverdense nasceu do sonho de um grupo de apaixonados e construiu uma trajetória de sucesso, conquistando o coração dos mato-grossenses e alcançando resultados importantes no cenário nacional.</p>
+      <p data-fade>A torcida é fiel e comparece em massa ao Passo das Emas. Fora de campo, o clube mantém projetos sociais e trabalha ativamente para conquistar novos torcedores e associados em todo Mato Grosso.</p>
+      <dl class="facts">
+        <div data-fade><dt class="mono">ANO DE FUNDAÇÃO</dt><dd>2004</dd></div>
+        <div data-fade><dt class="mono">CIDADE</dt><dd>Lucas do Rio Verde</dd></div>
+        <div data-fade><dt class="mono">ESTÁDIO</dt><dd>Passo das Emas</dd></div>
+      </dl>
+    </div>
+    <figure class="clube__fig" data-fade>
+      <div class="duo duo--tall"><img src="img/campo-2004.jpg" alt="Campo de terra batida onde o Luverdense começou, em 2004" data-speed="0.08"></div>
+      <figcaption class="mono">2004 · O COMEÇO, NUM CAMPO DE BEIRA DE ESTRADA</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 15' TRAJETÓRIA ============ -->
+<section class="sec sec--dark sec--rail" id="trajetoria" data-min="15">
+  <div class="sec__head sec__head--row">
+    <div>
+      <p class="eyebrow mono"><span class="idx">02</span> TRAJETÓRIA</p>
+      <h2 class="h-giant" data-split><span class="l">De um campo de terra</span> <span class="l accent">à Copa Verde.</span></h2>
+    </div>
+    <div class="rail__nav">
+      <button class="rail__btn" type="button" data-rail="prev" aria-label="Anterior">&#8592;</button>
+      <button class="rail__btn" type="button" data-rail="next" aria-label="Próximo">&#8594;</button>
+    </div>
+  </div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Linha do tempo do clube, role na horizontal">
+    <article class="rail__item">
+      <div class="duo"><img src="img/campo-2004.jpg" alt="Campo de terra onde o clube foi fundado"></div>
+      <p class="rail__year">2004</p>
+      <h3>A fundação</h3>
+      <p>O Luverdense nasce do sonho de um grupo de apaixonados, em Lucas do Rio Verde.</p>
+    </article>
+    <article class="rail__item">
+      <div class="duo"><img src="img/copa-governador-2011.jpg" alt="Elenco do Luverdense comemorando a Copa Governador de 2011"></div>
+      <p class="rail__year">2011</p>
+      <h3>Copa Governador</h3>
+      <p>Mais uma taça estadual na galeria do clube, que viraria o maior campeão da Copa FMF.</p>
+    </article>
+    <article class="rail__item">
+      <div class="duo"><img src="img/corinthians-2014.jpg" alt="Luverdense enfrentando o Corinthians no Passo das Emas, com a arquibancada cheia"></div>
+      <p class="rail__year">2014</p>
+      <h3>Oitavas da Copa do Brasil</h3>
+      <p>O Passo das Emas lotado recebe o Corinthians. No mesmo ano, estreia na Série B.</p>
+    </article>
+    <article class="rail__item">
+      <div class="duo"><img src="img/copa-verde-2017.jpg" alt="Jogadores do Luverdense erguendo a taça da Copa Verde de 2017"></div>
+      <p class="rail__year">2017</p>
+      <h3>Campeão da Copa Verde</h3>
+      <p>No Mangueirão, diante do Paysandu, o maior título da história do Verdão do Norte.</p>
+    </article>
+    <article class="rail__item rail__item--stat">
+      <ul class="trof">
+        <li><b>3×</b> Campeão Mato-grossense <span class="mono">2009 · 2012 · 2016</span></li>
+        <li><b>4×</b> Maior campeão da Copa FMF</li>
+        <li><b>1×</b> Campeão da Copa Verde <span class="mono">2017</span></li>
+        <li><b>4</b> temporadas na Série B <span class="mono">2014 — 2017</span></li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 25' TERRITÓRIO ============ -->
+<section class="sec sec--grass" id="territorio" data-min="25">
+  <div class="terr">
+    <div class="terr__num">
+      <p class="eyebrow mono"><span class="idx">03</span> O PÚBLICO</p>
+      <p class="counter" data-count="99291" data-dec="0">0</p>
+      <p class="terr__cap">habitantes em Lucas do Rio Verde</p>
+      <p class="mono terr__src">FONTE: IBGE · ESTIMATIVA POPULACIONAL</p>
+    </div>
+    <div class="terr__text">
+      <h2 class="h-mid" data-split><span class="l">Quem está na</span> <span class="l">arquibancada.</span></h2>
+      <p class="lede" data-fade>O produtor, o comerciante, o industrial, o seu colaborador. Seu cliente está aqui — e quem decide a compra na região assiste ao Verdão.</p>
+      <p data-fade>Uma das cidades que mais crescem no interior do Brasil.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 35' TEMPORADA 2026 ============ -->
+<section class="sec sec--dark" id="temporada" data-min="35">
+  <div class="sec__head">
+    <p class="eyebrow mono"><span class="idx">04</span> TEMPORADA 2026</p>
+    <h2 class="h-giant" data-split><span class="l">O orgulho</span> <span class="l accent">de 2026.</span></h2>
+  </div>
+  <div class="podium">
+    <article class="podium__item" data-fade>
+      <p class="podium__big">Vice</p>
+      <h3>Campeonato Mato-grossense</h3>
+      <p class="mono">VICE-CAMPEÃO ESTADUAL</p>
+    </article>
+    <article class="podium__item" data-fade>
+      <p class="podium__big">Top 16</p>
+      <h3>Brasileirão Série D</h3>
+      <p class="mono">ENTRE OS 16 MELHORES DO PAÍS</p>
+    </article>
+    <article class="podium__item" data-fade>
+      <p class="podium__big">Nº 1</p>
+      <h3>Média de público</h3>
+      <p class="mono">MELHOR MÉDIA DE PÚBLICO DO ESTADUAL</p>
+    </article>
+  </div>
+  <p class="pull" data-split><span class="l">Quem fez tudo isso em campo</span> <span class="l accent">está pronto para fazer mais.</span></p>
+</section>
+
+<!-- ============ 45' CALENDÁRIO ============ -->
+<section class="sec sec--light" id="calendario" data-min="45">
+  <div class="sec__head">
+    <p class="eyebrow mono"><span class="idx">05</span> CALENDÁRIO 2027</p>
+    <h2 class="h-giant" data-split><span class="l">Uma temporada em</span> <span class="l accent">quatro frentes.</span></h2>
+  </div>
+  <div class="cal">
+    <div class="cal__counts">
+      <div data-fade><b class="counter" data-count="2" data-dec="0">0</b><span>Nacionais</span></div>
+      <div data-fade><b class="counter" data-count="1" data-dec="0">0</b><span>Regional</span></div>
+      <div data-fade><b class="counter" data-count="1" data-dec="0">0</b><span>Estadual</span></div>
+      <div data-fade><b class="counter" data-count="5" data-dec="0">0</b><span>Categorias de base</span></div>
+    </div>
+    <ul class="cal__list">
+      <li data-fade><div><h3>Copa do Brasil</h3><p class="mono">PROFISSIONAL MASCULINO</p></div><span class="tag">NACIONAL</span></li>
+      <li data-fade><div><h3>Brasileirão Série D</h3><p class="mono">PROFISSIONAL MASCULINO</p></div><span class="tag">NACIONAL</span></li>
+      <li data-fade><div><h3>Copa Centro-Oeste</h3><p class="mono">PROFISSIONAL MASCULINO</p></div><span class="tag">REGIONAL</span></li>
+      <li data-fade><div><h3>Campeonato Mato-grossense</h3><p class="mono">PROFISSIONAL MASCULINO</p></div><span class="tag">ESTADUAL</span></li>
+      <li data-fade><div><h3>Campeonato Mato-grossense</h3><p class="mono">SUB-20 · SUB-17 · SUB-15 · SUB-13 · SUB-11</p></div><span class="tag">BASE</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 60' AUDIÊNCIA ============ -->
+<section class="sec sec--dark" id="audiencia" data-min="60">
+  <div class="sec__head">
+    <p class="eyebrow mono"><span class="idx">06</span> AUDIÊNCIA</p>
+    <h2 class="h-giant" data-split><span class="l">A marca vista dentro</span> <span class="l accent">e fora de campo.</span></h2>
+    <p class="lede lede--w" data-fade>Redes sociais, TV aberta, streaming e site oficial levam a sua marca a torcedores de todo o estado e do país.</p>
+  </div>
+  <div class="aud">
+    <article class="aud__card" data-fade>
+      <p class="mono aud__plat">INSTAGRAM</p>
+      <p class="aud__num"><span class="counter" data-count="36" data-dec="0">0</span> <i>mil</i></p>
+      <div class="meter"><i style="--w:82%"></i></div>
+      <p class="aud__meta">@luverdenseesporteclube · ~1,5 mi de views/mês</p>
+    </article>
+    <article class="aud__card" data-fade>
+      <p class="mono aud__plat">FACEBOOK</p>
+      <p class="aud__num"><span class="counter" data-count="44" data-dec="0">0</span> <i>mil</i></p>
+      <div class="meter"><i style="--w:100%"></i></div>
+      <p class="aud__meta">luverdenseesporteclube · ~194 mil views/mês</p>
+    </article>
+    <article class="aud__card" data-fade>
+      <p class="mono aud__plat">X</p>
+      <p class="aud__num"><span class="counter" data-count="25.6" data-dec="1">0</span> <i>mil</i></p>
+      <div class="meter"><i style="--w:58%"></i></div>
+      <p class="aud__meta">@luverdenseEC · picos de 1 mi de views/mês</p>
+    </article>
+    <article class="aud__card aud__card--alt" data-fade>
+      <p class="mono aud__plat">TV ABERTA</p>
+      <p class="aud__num"><span class="counter" data-count="14.6" data-dec="1">0</span> <i>pts</i></p>
+      <p class="aud__meta">Pontos de audiência em transmissões</p>
+    </article>
+    <article class="aud__card aud__card--alt" data-fade>
+      <p class="mono aud__plat">STREAMING</p>
+      <p class="aud__num">~<span class="counter" data-count="500" data-dec="0">0</span> <i>mil</i></p>
+      <p class="aud__meta">Visualizações em canais oficiais</p>
+    </article>
+    <article class="aud__card aud__card--alt" data-fade>
+      <p class="mono aud__plat">WEB</p>
+      <p class="aud__num aud__num--sm">Site oficial</p>
+      <p class="aud__meta"><a href="https://www.luverdense.com.br">www.luverdense.com.br</a></p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 70' A CAMISA ============ -->
+<section class="sec sec--light" id="camisa" data-min="70">
+  <div class="sec__head">
+    <p class="eyebrow mono"><span class="idx">07</span> PROPRIEDADES · UNIFORME</p>
+    <h2 class="h-giant" data-split><span class="l">Espaços na</span> <span class="l accent">camisa.</span></h2>
+  </div>
+  <div class="shirt">
+    <div class="shirt__left">
+      <p class="shirt__count"><b class="counter" data-count="4" data-dec="0">0</b> espaços disponíveis para a sua marca</p>
+      <ul class="slots">
+        <li class="slot" data-fade><button type="button" class="slot__btn" aria-expanded="false"><span class="slot__n mono">11</span><span class="slot__name">Lateral camisa</span><span class="slot__plus" aria-hidden="true"></span></button><div class="slot__body"><p>Laterais da camisa</p></div></li>
+        <li class="slot" data-fade><button type="button" class="slot__btn" aria-expanded="false"><span class="slot__n mono">13</span><span class="slot__name">Costas master</span><span class="slot__plus" aria-hidden="true"></span></button><div class="slot__body"><p>Costas, acima do número</p></div></li>
+        <li class="slot" data-fade><button type="button" class="slot__btn" aria-expanded="false"><span class="slot__n mono">16</span><span class="slot__name">Costas lombar</span><span class="slot__plus" aria-hidden="true"></span></button><div class="slot__body"><p>Costas, abaixo do número</p></div></li>
+        <li class="slot" data-fade><button type="button" class="slot__btn" aria-expanded="false"><span class="slot__n mono">20</span><span class="slot__name">Calção traseiro</span><span class="slot__plus" aria-hidden="true"></span></button><div class="slot__body"><p>Parte traseira do calção</p></div></li>
+      </ul>
+      <p class="mono res__title">ESPAÇOS JÁ RESERVADOS</p>
+      <ul class="res">
+        <li>01 Homoplata</li><li>02 Mangas</li><li>03 Ombreira</li><li>04 Peito</li><li>05 Peito 2</li><li>06 Peito 3</li><li>07 Master</li><li>08 Abdômen</li><li>09 Abdômen 2</li><li>10 Abdômen 3</li><li>12 Costas homoplata</li><li>14 Costas mangas</li><li>15 Costas vertical</li><li>17 Costas lombar 2</li><li>18 Costas lombar 3</li><li>19 Costas calção</li>
+      </ul>
+    </div>
+    <div class="shirt__right">
+      <figure data-fade>
+        <img src="img/hero-atleta.jpg" alt="Uniforme 1 do Luverdense, verde, vestido por um atleta no Passo das Emas" data-speed="0.06">
+        <figcaption class="mono">UNIFORME 1 · VERDE — CAMISA E CALÇÃO</figcaption>
+      </figure>
+      <figure data-fade>
+        <img src="img/uniforme-branco.webp" alt="Uniforme 2 do Luverdense, branco, frente e costas da camisa e do calção">
+        <figcaption class="mono">UNIFORME 2 · BRANCO — CAMISA E CALÇÃO</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 75' ESTÁDIO ============ -->
+<section class="sec sec--photo" id="estadio" data-min="75">
+  <div class="photo__bg" aria-hidden="true"><img src="img/corinthians-2014.jpg" alt="" data-speed="0.14"></div>
+  <div class="photo__inner">
+    <p class="eyebrow mono"><span class="idx">08</span> PROPRIEDADES · ESTÁDIO</p>
+    <h2 class="h-giant" data-split><span class="l">Passo</span> <span class="l accent">das Emas.</span></h2>
+    <p class="lede" data-fade>Espaços físicos com visibilidade para quem chega ao estádio e para o público presente em todos os jogos em casa.</p>
+    <table class="tprop">
+      <thead><tr><th scope="col">Espaço</th><th scope="col">Situação</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Placa nos jogos de mando (7 m × 1 m)</th><td><span class="pill pill--on">Incluso</span></td></tr>
+        <tr><th scope="row">Carro maca</th><td><span class="pill">Disponível · valor sob consulta</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 80' ATIVAÇÕES ============ -->
+<section class="sec sec--light" id="ativacoes" data-min="80">
+  <div class="sec__head">
+    <p class="eyebrow mono"><span class="idx">09</span> ATIVAÇÕES DE MARCA</p>
+    <h2 class="h-giant" data-split><span class="l">Experiências reais</span> <span class="l accent">em dia de jogo.</span></h2>
+    <p class="lede lede--w" data-fade>As ativações conectam a empresa parceira diretamente ao público. No ambiente esportivo essa aproximação é ainda mais forte, unindo emoção, presença e vínculo comunitário.</p>
+  </div>
+  <ol class="ativ">
+    <li data-fade><span class="mono">01</span><p>Apresentar a marca a famílias, profissionais e empreendedores de Lucas do Rio Verde</p></li>
+    <li data-fade><span class="mono">02</span><p>Criar experiências que aproximam comunidade, clientes e futuros parceiros</p></li>
+    <li data-fade><span class="mono">03</span><p>Interagir em um ambiente de alto engajamento e sentimento de pertencimento</p></li>
+    <li data-fade><span class="mono">04</span><p>Reforçar valores como desenvolvimento, inovação e compromisso com a cidade</p></li>
+  </ol>
+</section>
+
+<!-- ============ 85' INVESTIMENTO ============ -->
+<section class="sec sec--dark" id="investimento" data-min="85">
+  <div class="sec__head">
+    <p class="eyebrow mono"><span class="idx">10</span> INVESTIMENTO · TEMPORADA 2027</p>
+    <h2 class="h-giant" data-split><span class="l">Valor do</span> <span class="l accent">investimento.</span></h2>
+    <p class="lede lede--w" data-fade>Duas formas de colocar a sua marca no Verdão do Norte em 2027.</p>
+  </div>
+  <div class="plans">
+    <article class="plan" data-fade>
+      <p class="mono plan__tag">PROPRIEDADES · ESPAÇOS NA CAMISA</p>
+      <h3 class="plan__title">A sua marca no manto.</h3>
+      <p class="plan__text">Quatro espaços seguem disponíveis no uniforme oficial de 2027 — a mídia que entra em campo em todos os jogos, aparece na fotografia oficial, nas entrevistas e em cada peça de conteúdo da temporada.</p>
+      <ul class="plan__list">
+        <li><b>11</b> Lateral camisa — laterais da camisa</li>
+        <li><b>13</b> Costas master — costas, acima do número</li>
+        <li><b>16</b> Costas lombar — costas, abaixo do número</li>
+        <li><b>20</b> Calção traseiro — parte traseira do calção</li>
+      </ul>
+      <p class="plan__kicker">A camisa é o ativo mais visto do clube: ela joga, viaja e vira conteúdo o ano inteiro.</p>
+      <div class="plan__price"><span class="mono">INVESTIMENTO</span><b>Sob consulta</b></div>
+    </article>
+    <article class="plan plan--hl" data-fade>
+      <p class="mono plan__tag">PROPRIEDADES · PLACAS NO ESTÁDIO</p>
+      <h3 class="plan__title">Do acesso ao estádio às quatro linhas.</h3>
+      <p class="plan__text">São 90 minutos à beira do gramado. As placas individuais ao redor do campo garantem à sua marca uma presença contínua e estratégica durante toda a partida. Posicionadas em áreas de alto impacto visual, reforçam a marca em cada lance e são vistas pelos torcedores no estádio e nas transmissões.</p>
+      <p class="plan__text">A placa externa garante grande visibilidade no fluxo de chegada ao estádio, impactando torcedores e visitantes antes mesmo do início da partida. O formato inclui ainda uma placa interna dentro de campo, onde a atenção do público é máxima: perto das jogadas, dos lances decisivos e das transmissões.</p>
+      <ul class="plan__list">
+        <li>Fortalece a presença da marca em Lucas do Rio Verde</li>
+        <li>Conecta a marca diretamente a um público engajado e diversificado</li>
+        <li>Reforça valores como energia, inovação e compromisso com a comunidade</li>
+        <li>Forte impacto visual nas quatro linhas e nas transmissões</li>
+        <li>Presença externa em área de alto movimento</li>
+        <li>Alcance ampliado em dois ambientes estratégicos do jogo</li>
+      </ul>
+      <p class="plan__kicker">Uma mídia simples, forte e de grande alcance — e uma solução completa para quem quer visibilidade total e conexão direta com a comunidade.</p>
+      <div class="plan__price"><span class="mono">INVESTIMENTO</span><b>R$ <span class="counter" data-count="50000" data-dec="0">0</span><i>,00</i></b></div>
+    </article>
+  </div>
+  <div class="lie" data-fade>
+    <div class="lie__text">
+      <p class="mono">LEI DE INCENTIVO AO ESPORTE</p>
+      <h3>Investir com incentivo.</h3>
+      <p>O Luverdense está habilitado na Lei de Incentivo ao Esporte. Seu apoio vira presença da sua marca e retorno para a comunidade. Fale com o seu contador. Nós cuidamos do resto.</p>
+    </div>
+    <div class="lie__nums">
+      <div><b><span class="counter" data-count="2" data-dec="0">0</span>%</b><p>Pessoa jurídica — empresas tributadas pelo Lucro Real podem deduzir até 2% do imposto de renda devido.</p></div>
+      <div><b><span class="counter" data-count="7" data-dec="0">0</span>%</b><p>Pessoa física — sócios e diretores também podem apoiar pelo IR pessoal, com dedução de até 7%.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 88' PROJETOS ============ -->
+<section class="sec sec--light" id="projetos" data-min="88">
+  <div class="sec__head">
+    <p class="eyebrow mono"><span class="idx">11</span> PROJETOS E CONTRAPARTIDAS</p>
+    <h2 class="h-giant" data-split><span class="l">Mais do que mídia:</span> <span class="l accent">legado.</span></h2>
+  </div>
+  <div class="proj">
+    <article class="proj__card" data-fade>
+      <p class="mono">PROJETO · NAMING RIGHTS</p>
+      <h3>O nome da sua marca no CT.</h3>
+      <p>O Centro de Treinamentos é onde os atletas são formados e onde disciplina, dedicação e superação são vividas todos os dias. Dar nome ao CT associa a empresa diretamente ao coração do clube.</p>
+      <ul>
+        <li>Exposição permanente em um dos espaços mais importantes do clube</li>
+        <li>Presença sólida junto a famílias, moradores e produtores da região</li>
+        <li>Conexão direta com jovens atletas, famílias e torcedores</li>
+        <li>Associação a um projeto de formação e impacto social real</li>
+      </ul>
+      <p class="mono note">CONTRATO E VALORES NEGOCIADOS À PARTE.</p>
+    </article>
+    <article class="proj__card" data-fade>
+      <p class="mono">PROJETO · PASSO DO LAZER</p>
+      <h3>Espaço das crianças em dia de jogo.</h3>
+      <p>O Passo do Lazer oferece um espaço seguro e recreativo para as crianças durante os jogos, garantindo diversão às crianças e tranquilidade às famílias. A empresa parceira contribui com inclusão, aprendizado e experiências positivas para a criançada luverdense.</p>
+      <ul>
+        <li>Assinar o espaço com a identidade da marca</li>
+        <li>Promover ações educativas e interativas</li>
+        <li>Associar a marca ao cuidado e ao bem-estar</li>
+        <li>Demonstrar compromisso com a comunidade local</li>
+      </ul>
+      <p class="mono note">CONTRATO E VALORES NEGOCIADOS À PARTE.</p>
+    </article>
+    <article class="proj__card" data-fade>
+      <p class="mono">CONTRAPARTIDA SOCIAL · ESCOLINHA</p>
+      <h3>Formando atletas e cidadãos.</h3>
+      <p>A Escolinha do Luverdense, apoiada pela Lei de Incentivo ao Esporte, promove inclusão social e desenvolvimento esportivo para crianças e adolescentes de 4 a 16 anos em toda Lucas do Rio Verde.</p>
+      <p>Além do futebol, os alunos recebem materiais de qualidade e acompanhamento técnico e profissional, com foco em disciplina, trabalho em equipe e respeito. É uma das principais contrapartidas sociais para quem apoia o clube: cada parceiro ajuda a transformar a vida desses jovens.</p>
+      <p class="mono note">FAIXA ETÁRIA ATENDIDA: 4 A 16 ANOS · LEI DE INCENTIVO AO ESPORTE</p>
+    </article>
+  </div>
+  <div class="trees" data-fade>
+    <div class="trees__head">
+      <p class="mono">CONTRAPARTIDA AMBIENTAL</p>
+      <h3 class="h-mid">Cada lance vira árvore.</h3>
+      <p>Despertar a consciência ambiental: o desempenho do time em campo se transforma em plantio de árvores na região.</p>
+    </div>
+    <div class="trees__grid">
+      <div><b class="counter" data-count="10" data-dec="0">0</b><p>árvores por gol do Luverdense no profissional</p></div>
+      <div><b class="counter" data-count="10" data-dec="0">0</b><p>árvores por vitória no profissional</p></div>
+      <div><b class="counter" data-count="20" data-dec="0">0</b><p>árvores por pênalti defendido</p></div>
+      <div><b class="counter" data-count="20" data-dec="0">0</b><p>árvores por jogo sem sofrer gols</p></div>
+    </div>
+    <p class="mono note">CONTRATO E VALORES NEGOCIADOS À PARTE.</p>
+  </div>
+</section>
+
+<!-- ============ 90' CONTATO ============ -->
+<section class="sec sec--final" id="contato" data-min="90">
+  <img class="final__ema" src="img/ema.png" alt="" aria-hidden="true">
+  <div class="final__inner">
+    <p class="eyebrow mono"><span class="idx">12</span> VAMOS CONVERSAR</p>
+    <h2 class="h-huge" data-split><span class="l">Em 2027,</span> <span class="l">Lucas do Rio Verde</span> <span class="l">joga <span class="accent">de verde.</span></span></h2>
+    <p class="lede" data-fade>A sua marca no Passo das Emas em 2027. <strong>O espaço é limitado.</strong></p>
+    <div class="final__grid">
+      <ul class="contatos">
+        <li><span class="mono">E-MAIL</span><a href="mailto:comunicacao@luverdense.com.br" data-magnetic>comunicacao@luverdense.com.br</a></li>
+        <li><span class="mono">TELEFONE</span><a href="tel:+5542984176616" data-magnetic>(42) 9 8417-6616</a></li>
+        <li><span class="mono">SITE</span><a href="https://www.luverdense.com.br" data-magnetic>www.luverdense.com.br</a></li>
+      </ul>
+      <form class="form" id="form" novalidate>
+        <div class="field"><label for="f-nome">Nome</label><input id="f-nome" name="nome" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="f-empresa">Empresa</label><input id="f-empresa" name="empresa" type="text" autocomplete="organization"></div>
+        <div class="field"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="f-msg">O que sua empresa quer construir?</label><textarea id="f-msg" name="mensagem" rows="3"></textarea></div>
+        <button class="btn" type="submit" data-magnetic>Gerar e-mail</button>
+        <p class="form__hint" id="formHint" role="status">O botão abre seu programa de e-mail com a mensagem pronta para enviar.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot__mark"><img src="img/escudo.png" alt="Escudo do Luverdense Esporte Clube"><span class="mono">MÍDIA KIT 2027 · LUVERDENSE ESPORTE CLUBE</span></div>
+  <p class="mono">LUCAS DO RIO VERDE — MT · <a href="#top">VOLTAR AO INÍCIO</a></p>
+</footer>
+
+<canvas class="goal" id="goalCanvas" aria-hidden="true"></canvas>
+<div class="goal__word" id="goalWord" aria-hidden="true">GOOOL!</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/hero-gl.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
