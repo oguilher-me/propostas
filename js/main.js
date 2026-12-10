@@ -263,18 +263,24 @@
     rail.addEventListener('click', function (e) { if (moved) e.preventDefault(); }, true);
   });
 
-  /* ------------------------------------------------------------------ 9. espaços da camisa */
+  /* ------------------------------------------------------------------ 9. mapa dos espaços da camisa */
   safe('slots', function () {
-    $$('.slot').forEach(function (slot) {
-      var btn = $('.slot__btn', slot), body = $('.slot__body', slot);
-      if (!btn || !body) return;
-      btn.addEventListener('click', function () {
-        var open = slot.getAttribute('data-open') === 'true';
-        slot.setAttribute('data-open', open ? 'false' : 'true');
-        btn.setAttribute('aria-expanded', open ? 'false' : 'true');
-        var h = open ? 0 : body.scrollHeight;
-        if (hasGSAP && motionOn) gsap.to(body, { height: h, duration: 0.45, ease: 'power3.inOut' });
-        else body.style.height = h ? 'auto' : '0px';
+    var map = document.querySelector('.map');
+    var items = $$('.slot');
+    if (!map || !items.length) return;
+    var pins = $$('.pin', map);
+    function light(pos) {
+      map.classList.toggle('is-focus', !!pos);
+      pins.forEach(function (p) { p.classList.toggle('is-hot', !!pos && p.getAttribute('data-pos') === pos); });
+      items.forEach(function (b) { b.classList.toggle('is-hot', !!pos && b.getAttribute('data-pos') === pos); });
+    }
+    items.forEach(function (b) {
+      var pos = b.getAttribute('data-pos');
+      ['pointerenter', 'focus'].forEach(function (ev) { b.addEventListener(ev, function () { light(pos); }); });
+      ['pointerleave', 'blur'].forEach(function (ev) { b.addEventListener(ev, function () { light(null); }); });
+      b.addEventListener('click', function () {
+        light(pos);
+        if (window.matchMedia('(max-width:1040px)').matches) goTo(map);
       });
     });
   });
