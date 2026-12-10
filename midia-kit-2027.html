@@ -90,8 +90,7 @@
     </h1>
     <p class="hero__lede">O Luverdense é o time de Lucas do Rio Verde. Em 2027 o Verdão do Norte entra em quatro frentes — e leva a sua marca junto, dentro e fora de campo.</p>
     <div class="hero__cta">
-      <a class="btn" href="#investimento" data-magnetic>Ver investimento</a>
-      <a class="btn btn--line" href="#audiencia" data-magnetic>Audiência do clube</a>
+      <a class="btn" href="#clube" data-magnetic>Entrar em campo</a>
     </div>
   </div>
   <div class="hero__scroll mono" aria-hidden="true">ROLE <span class="hero__scrollbar"></span> 90 MINUTOS</div>
@@ -295,11 +294,11 @@
   <div class="shirt">
     <div class="shirt__left">
       <p class="shirt__count"><b class="counter" data-count="4" data-dec="0">0</b> espaços disponíveis para a sua marca</p>
-      <ul class="slots">
-        <li class="slot" data-fade><button type="button" class="slot__btn" aria-expanded="false"><span class="slot__n mono">11</span><span class="slot__name">Lateral camisa</span><span class="slot__plus" aria-hidden="true"></span></button><div class="slot__body"><p>Laterais da camisa</p></div></li>
-        <li class="slot" data-fade><button type="button" class="slot__btn" aria-expanded="false"><span class="slot__n mono">13</span><span class="slot__name">Costas master</span><span class="slot__plus" aria-hidden="true"></span></button><div class="slot__body"><p>Costas, acima do número</p></div></li>
-        <li class="slot" data-fade><button type="button" class="slot__btn" aria-expanded="false"><span class="slot__n mono">16</span><span class="slot__name">Costas lombar</span><span class="slot__plus" aria-hidden="true"></span></button><div class="slot__body"><p>Costas, abaixo do número</p></div></li>
-        <li class="slot" data-fade><button type="button" class="slot__btn" aria-expanded="false"><span class="slot__n mono">20</span><span class="slot__name">Calção traseiro</span><span class="slot__plus" aria-hidden="true"></span></button><div class="slot__body"><p>Parte traseira do calção</p></div></li>
+      <ul class="slots" id="slots">
+        <li><button type="button" class="slot" data-pos="11"><span class="slot__n">11</span><span class="slot__txt"><b>Lateral camisa</b><i>Laterais da camisa</i></span><span class="slot__price mono">SOB CONSULTA</span></button></li>
+        <li><button type="button" class="slot" data-pos="13"><span class="slot__n">13</span><span class="slot__txt"><b>Costas master</b><i>Costas, acima do número</i></span><span class="slot__price mono">SOB CONSULTA</span></button></li>
+        <li><button type="button" class="slot" data-pos="16"><span class="slot__n">16</span><span class="slot__txt"><b>Costas lombar</b><i>Costas, abaixo do número</i></span><span class="slot__price mono">SOB CONSULTA</span></button></li>
+        <li><button type="button" class="slot" data-pos="20"><span class="slot__n">20</span><span class="slot__txt"><b>Calção traseiro</b><i>Parte traseira do calção</i></span><span class="slot__price mono">SOB CONSULTA</span></button></li>
       </ul>
       <p class="mono res__title">ESPAÇOS JÁ RESERVADOS</p>
       <ul class="res">
@@ -307,13 +306,20 @@
       </ul>
     </div>
     <div class="shirt__right">
-      <figure data-fade>
-        <img src="img/hero-atleta.jpg" alt="Uniforme 1 do Luverdense, verde, vestido por um atleta no Passo das Emas" data-speed="0.06">
-        <figcaption class="mono">UNIFORME 1 · VERDE — CAMISA E CALÇÃO</figcaption>
+      <figure class="map" data-fade>
+        <figcaption class="mono map__title">MAPA DE ESPAÇOS · UNIFORME 2 · BRANCO</figcaption>
+        <div class="map__fig">
+          <img src="img/uniforme-branco.webp" alt="Mapa do uniforme 2 do Luverdense, branco, com a frente e as costas da camisa e do calção e os espaços disponíveis marcados">
+          <span class="pin pin--l" data-pos="11" style="left:13%;top:50%"><span class="pin__lab">11</span><span class="pin__line"></span><span class="pin__dot"></span></span>
+          <span class="pin pin--r" data-pos="13" style="left:80%;top:26%"><span class="pin__dot"></span><span class="pin__line"></span><span class="pin__lab">13</span></span>
+          <span class="pin pin--r" data-pos="16" style="left:80%;top:57%"><span class="pin__dot"></span><span class="pin__line"></span><span class="pin__lab">16</span></span>
+          <span class="pin pin--r" data-pos="20" style="left:85%;top:78%"><span class="pin__dot"></span><span class="pin__line"></span><span class="pin__lab">20</span></span>
+        </div>
+        <p class="map__hint mono">PASSE O MOUSE NA LISTA PARA LOCALIZAR CADA ESPAÇO</p>
       </figure>
-      <figure data-fade>
-        <img src="img/uniforme-branco.webp" alt="Uniforme 2 do Luverdense, branco, frente e costas da camisa e do calção">
-        <figcaption class="mono">UNIFORME 2 · BRANCO — CAMISA E CALÇÃO</figcaption>
+      <figure class="map map--alt" data-fade>
+        <img src="img/hero-atleta.jpg" alt="Uniforme 1 do Luverdense, verde, vestido por um atleta no Passo das Emas">
+        <figcaption class="mono">UNIFORME 1 · VERDE — CAMISA E CALÇÃO</figcaption>
       </figure>
     </div>
   </div>
