@@ -275,30 +275,59 @@ body::after{
 .meter i{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,var(--green),var(--lime));transform-origin:left;transform:scaleX(1)}
 
 /* 70' camisa ----------------------------------------------------------- */
-.shirt{max-width:1500px;margin:clamp(40px,6vh,80px) auto 0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(30px,5vw,80px);align-items:start}
+.shirt{max-width:1500px;margin:clamp(40px,6vh,80px) auto 0;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(30px,4vw,64px);align-items:start}
 .shirt__count{font-size:var(--t-lede);display:flex;align-items:baseline;gap:14px}
 .shirt__count b{font-family:var(--ff-display);font-weight:900;font-stretch:125%;font-size:clamp(56px,6vw,104px);line-height:.84;color:var(--green);letter-spacing:-.05em}
-.slots{margin-top:28px;border-top:1px solid rgba(1,58,64,.18)}
-.slot{border-bottom:1px solid rgba(1,58,64,.18)}
-.slot__btn{width:100%;display:flex;align-items:center;gap:18px;background:none;border:0;padding:20px 0;cursor:pointer;text-align:left;color:var(--night);font-family:inherit}
-.slot__n{font-size:13px;color:var(--green);font-weight:700;min-width:28px}
-.slot__name{flex:1;font-family:var(--ff-display);font-weight:900;font-stretch:108%;font-size:clamp(20px,2.2vw,34px);line-height:1.04;letter-spacing:-.02em;transition:color var(--d-fast),transform var(--d-fast) var(--ease)}
-.slot__btn:hover .slot__name{color:var(--green);transform:translateX(8px)}
-.slot__plus{position:relative;width:18px;height:18px;flex:0 0 auto}
-.slot__plus::before,.slot__plus::after{content:"";position:absolute;inset:50% 0 auto;height:2px;background:var(--green);transition:transform var(--d-fast) var(--ease)}
-.slot__plus::after{transform:rotate(90deg)}
-.slot[data-open="true"] .slot__plus::after{transform:rotate(0)}
-.slot__body{overflow:hidden;height:0}
-.slot__body p{padding-bottom:20px;color:var(--mute-ink);max-width:48ch}
+.slots{margin-top:26px;display:flex;flex-direction:column;gap:10px}
+.slot{width:100%;display:flex;align-items:center;gap:16px;text-align:left;cursor:pointer;font-family:inherit;color:var(--night);
+  background:var(--chalk);border:1px solid rgba(1,58,64,.14);border-left:4px solid var(--green);border-radius:8px;padding:14px 18px;
+  transition:border-color var(--d-fast),box-shadow var(--d-fast),transform var(--d-fast) var(--ease)}
+.slot:hover,.slot.is-hot{border-left-color:var(--lime);box-shadow:0 10px 26px rgba(1,58,64,.12);transform:translateX(5px)}
+.slot__n{flex:0 0 auto;width:44px;height:36px;display:grid;place-items:center;border-radius:6px;background:var(--green);color:var(--chalk);
+  font-family:var(--ff-mono);font-size:14px;font-weight:700;letter-spacing:.04em}
+.slot.is-hot .slot__n{background:var(--lime);color:var(--night)}
+.slot__txt{flex:1;min-width:0;display:flex;flex-direction:column}
+.slot__txt b{font-family:var(--ff-display);font-weight:900;font-stretch:106%;font-size:clamp(17px,1.5vw,21px);line-height:1.12;letter-spacing:-.01em}
+.slot__txt i{font-style:normal;font-size:14px;color:var(--mute-ink);line-height:1.35}
+.slot__price{flex:0 0 auto;color:var(--green);font-size:10px}
 .res__title{color:var(--mute-ink);margin-top:34px}
 .res{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .res li{font-family:var(--ff-mono);font-size:11px;letter-spacing:.06em;padding:6px 10px;border:1px solid rgba(1,58,64,.2);border-radius:3px;color:var(--mute-ink)}
-.shirt__right{display:flex;flex-direction:column;gap:22px}
-.shirt__right figure{overflow:hidden;border-radius:4px;background:#e6e9e6}
-.shirt__right img{width:100%;height:auto;transition:transform var(--d-slow) var(--ease)}
-.shirt__right figure:hover img{transform:scale(1.03)}
-.shirt__right figcaption{color:var(--mute-ink);padding:10px 0 0}
-@media (max-width:900px){.shirt{grid-template-columns:1fr}}
+
+/* mapa do uniforme */
+.shirt__right{display:flex;flex-direction:column;gap:20px}
+.map{background:var(--chalk);border:1px solid rgba(1,58,64,.12);border-radius:16px;padding:clamp(18px,2vw,30px);box-shadow:0 14px 44px rgba(1,58,64,.08)}
+.map__title{color:var(--green);text-align:center}
+.map__fig{position:relative;width:min(88%,560px);margin:clamp(14px,2vw,24px) auto}
+.map__fig img{width:100%;height:auto;display:block}
+.map__hint{color:var(--mute-ink);text-align:center;opacity:.8}
+.pin{position:absolute;display:flex;align-items:center;gap:0;pointer-events:none}
+.pin--l{transform:translate(-100%,-50%)}
+.pin--r{transform:translate(0,-50%)}
+.pin__dot{position:relative;width:11px;height:11px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(42,120,50,.22);flex:0 0 auto;transition:background var(--d-fast),box-shadow var(--d-fast),transform var(--d-fast)}
+.pin__dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--green);animation:ping 2.6s ease-out infinite}
+.pin:nth-of-type(2) .pin__dot::after{animation-delay:.5s}
+.pin:nth-of-type(3) .pin__dot::after{animation-delay:1s}
+.pin:nth-of-type(4) .pin__dot::after{animation-delay:1.5s}
+@keyframes ping{0%{transform:scale(.7);opacity:.9}70%,100%{transform:scale(2.1);opacity:0}}
+.pin__line{width:clamp(26px,5vw,58px);height:1px;background:var(--green);flex:0 0 auto;transition:background var(--d-fast)}
+.pin__lab{font-family:var(--ff-mono);font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--chalk);background:var(--night);
+  border:1px solid var(--night);border-radius:6px;padding:5px 9px;line-height:1;transition:background var(--d-fast),color var(--d-fast),transform var(--d-fast) var(--ease)}
+.pin.is-hot .pin__dot{background:var(--lime);box-shadow:0 0 0 5px rgba(142,190,33,.3);transform:scale(1.25)}
+.pin.is-hot .pin__line{background:var(--lime)}
+.pin.is-hot .pin__lab{background:var(--lime);color:var(--night);border-color:var(--lime);transform:scale(1.12)}
+.map.is-focus .pin:not(.is-hot){opacity:.32}
+.map--alt{padding:0;overflow:hidden;border-radius:12px}
+.map--alt img{width:100%;height:auto;display:block;max-height:280px;object-fit:cover;object-position:center 18%}
+.map--alt figcaption{color:var(--mute-ink);padding:12px 16px}
+@media (max-width:1040px){.shirt{grid-template-columns:1fr}.shirt__right{order:-1}}
+@media (max-width:560px){
+  .map__fig{width:94%}
+  .pin__line{width:16px}
+  .pin__lab{font-size:11px;padding:4px 6px}
+  .slot{flex-wrap:wrap;gap:10px}
+  .slot__price{width:100%;padding-left:60px}
+}
 
 /* 75' estádio ---------------------------------------------------------- */
 .sec--photo{min-height:640px;display:flex;align-items:center;overflow:hidden;background:var(--pitch)}
