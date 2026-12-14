@@ -266,7 +266,7 @@
   /* ------------------------------------------------------------------ 9. mapa dos espaços da camisa */
   safe('slots', function () {
     var map = document.querySelector('.map');
-    var items = $$('.slot');
+    var items = $$('button[data-pos]');
     if (!map || !items.length) return;
     var pins = $$('.pin', map);
     function light(pos) {
@@ -364,9 +364,9 @@
         (!nome ? $('#f-nome') : $('#f-email')).focus();
         return;
       }
-      var corpo = 'Nome: ' + nome + '\nEmpresa: ' + (empresa || '—') + '\nE-mail: ' + email + '\n\n' + (msg || 'Gostaria de conversar sobre patrocínio na temporada 2027.');
+      var corpo = 'Nome: ' + nome + '\nEmpresa: ' + (empresa || '—') + '\nE-mail: ' + email + '\n\n' + (msg || 'Gostaria de conversar sobre a proposta da SKOKKA para a temporada 2027.');
       var href = 'mailto:comunicacao@luverdense.com.br?subject=' +
-        encodeURIComponent('Patrocínio 2027 — ' + (empresa || nome)) + '&body=' + encodeURIComponent(corpo);
+        encodeURIComponent('Proposta SKOKKA 2027 — ' + (empresa || nome)) + '&body=' + encodeURIComponent(corpo);
       hint.textContent = '';
       var a = document.createElement('a');
       a.href = href; a.textContent = 'Abrir no meu e-mail'; a.className = 'form__link';
